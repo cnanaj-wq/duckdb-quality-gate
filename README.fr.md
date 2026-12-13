@@ -1,28 +1,32 @@
 <p align="right"><b>FR</b> | <a href="README.md">EN</a></p>
 
-<p align="center">
-  <img src="docs/images/02_target_architecture.png" alt="Architecture cible : les fichiers des magasins contrôlés par une quality gate DuckDB avant PostgreSQL, Qlik Sense et Power BI" width="100%" />
-</p>
+<img src="docs/images/category.svg" alt="DATA QUALITY &amp; GOVERNANCE" height="20" />
 
-<h1 align="center">DuckDB Quality Gate</h1>
+# DuckDB Quality Gate
 
-<p align="center">
-  <b>Fiabiliser les données financières, de la source au tableau de bord.</b>
-</p>
+### Fiabiliser les données financières de la source au tableau de bord.
 
-<p align="center">
-  Un traitement informatique réussi ne garantit pas la fiabilité des indicateurs métiers.<br/>
-  DuckDB Quality Gate contrôle automatiquement les données financières de 450 magasins et valide ou bloque leur publication avant qu'elles n'atteignent Qlik Sense et Power BI.
-</p>
+Le succès technique d'un pipeline ne garantit pas la fiabilité des indicateurs métiers.
 
-<p align="center">
+DuckDB Quality Gate automatise le contrôle des données financières de 450 magasins et conditionne leur publication dans la couche décisionnelle aux résultats des contrôles qualité.
+
+<table>
+  <tr>
+    <td width="25%"><h3>450</h3>magasins simulés</td>
+    <td width="25%"><h3>18 · 14</h3>pays · devises</td>
+    <td width="25%"><h3>9,6 M</h3>lignes testées</td>
+    <td width="25%"><h3>+2,8 s</h3>de temps supplémentaire</td>
+  </tr>
+</table>
+
+<p>
   <a href="https://github.com/cnanaj-wq/duckdb-quality-gate/actions/workflows/controle.yml"><img src="https://github.com/cnanaj-wq/duckdb-quality-gate/actions/workflows/controle.yml/badge.svg" alt="Contrôle automatique" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-1f6feb" alt="Licence MIT" /></a>
   <img src="https://img.shields.io/badge/DuckDB-2.0.1-FFF000?logo=duckdb&logoColor=black" alt="DuckDB 2.0.1" />
   <img src="https://img.shields.io/badge/donn%C3%A9es-synth%C3%A9tiques-1f6feb" alt="Données synthétiques" />
 </p>
 
-<p align="center">
+<p>
   <a href="article/article_fr.md"><b>Article (FR)</b></a>
   &nbsp;·&nbsp; <a href="article/article_en.md"><b>Article (EN)</b></a>
   &nbsp;·&nbsp; <a href="#chiffres-clés-et-résultats">Résultats</a>
@@ -30,6 +34,11 @@
   &nbsp;·&nbsp; <a href="#démarrage-rapide">Démarrage</a>
   &nbsp;·&nbsp; <a href="CHANGELOG.md">Nouveautés</a>
 </p>
+
+<p>
+  <img src="docs/images/02_target_architecture.png" alt="Architecture cible : les fichiers des magasins contrôlés par une quality gate DuckDB avant PostgreSQL et la couche décisionnelle" width="100%" />
+</p>
+
 
 ## Contexte métier : pourquoi ce projet
 
@@ -63,8 +72,10 @@ Trois décisions sont possibles :
 | Décision | Effet |
 |---|---|
 | **GO** | Publication des données validées dans PostgreSQL (`gold`). |
-| **NO GO** | Blocage de la publication ; les tableaux de bord conservent les dernières données validées. |
+| **NO GO** | Blocage de la publication ; la couche décisionnelle conserve les dernières données validées. |
 | **GO WITH ALERT** | Publication accompagnée d'une alerte métier (par exemple une baisse réelle des ventes). |
+
+Le moteur de contrôle qualité est **indépendant de l'outil de restitution** : il décide avant la couche décisionnelle, quel que soit l'outil de Data Visualization qui la lit. Power BI est l'outil cible ; son intégration n'a pas encore été testée.
 
 Chaque exécution est **journalisée** (décision, durée de chaque contrôle, échantillon des anomalies). La vue `gold.v_data_freshness` indique la **fraîcheur** des données publiées. Après correction de la source, la journée est **rejouée** sans créer de doublon.
 
@@ -121,7 +132,7 @@ Résultats bruts : [results/benchmark.json](results/benchmark.json) · données 
   <img src="docs/images/01_existing_architecture.png" alt="Architecture initiale : fichiers chargés et publiés sans contrôle" width="100%" />
 </p>
 
-**Architecture cible** (schéma en tête de page) : CSV / Parquet → DuckDB Bronze / Silver → Quality Gate → PostgreSQL Gold → Qlik Sense / Power BI, l'ensemble orchestré par Apache Airflow.
+**Architecture cible** (schéma sous le bandeau) : CSV / Parquet → DuckDB Bronze / Silver → Quality Gate → PostgreSQL Gold → couche décisionnelle (Power BI, outil cible), l'ensemble orchestré par Apache Airflow.
 
 ```mermaid
 flowchart LR
@@ -130,10 +141,10 @@ flowchart LR
   S --> G{"Quality gate<br/>4 contrôles"}
   G -- GO --> P["Gold<br/>PostgreSQL"]
   G -- NO GO --> J["Bloqué<br/>journal, rejeu après correction"]
-  P --> D["Qlik Sense<br/>Power BI"]
+  P --> D["Couche décisionnelle<br/>Power BI (outil cible)"]
 ```
 
-Airflow décide quand ; DuckDB décide si la donnée est juste ; PostgreSQL, couche de restitution BI, contient ce que les tableaux de bord ont le droit de lire (`gold`), le journal des exécutions et la vue de fraîcheur `gold.v_data_freshness`.
+Airflow décide quand ; DuckDB décide si la donnée est juste ; PostgreSQL, couche de restitution décisionnelle, contient ce que les outils BI ont le droit de lire (`gold`), le journal des exécutions et la vue de fraîcheur `gold.v_data_freshness`.
 
 **Workflow GO / NO GO** :
 
@@ -177,7 +188,7 @@ Résultats bruts : [results/experiment.json](results/experiment.json).
 | Python | 3.12.10 (3.11 ou plus) | Pipeline, générateur de données, mesures |
 | SQL | — | Contrôles, transformations, vues de fraîcheur |
 | Apache Airflow | 3.4.0 (Docker) | Orchestration, branche GO / NO GO, rejeu |
-| PostgreSQL | 17.11 (Docker) | Couche gold, journal des exécutions, restitution BI |
+| PostgreSQL | 17.11 (Docker) | Couche gold, journal des exécutions, restitution décisionnelle |
 | Apache Parquet / CSV | — | Fichiers transmis par les magasins |
 | Docker Desktop | — | PostgreSQL et Airflow en local |
 | pytest, ruff, GitHub Actions | — | Tests et contrôle automatique à chaque push |
@@ -304,12 +315,12 @@ Modifiables dans [app.diagrams.net](https://app.diagrams.net) : ouvrir un fichie
 | Workflow GO / NO GO | [03_quality_gate_workflow.drawio](architecture/03_quality_gate_workflow.drawio) | [PNG](docs/images/03_quality_gate_workflow.png) · [SVG](docs/images/03_quality_gate_workflow.svg) |
 | Incidents et reprise | [04_incident_recovery.drawio](architecture/04_incident_recovery.drawio) | [PNG](docs/images/04_incident_recovery.png) · [SVG](docs/images/04_incident_recovery.svg) |
 
-Ils sont générés par `architecture/build_diagrams.py` et exportés dans `docs/images/` par `architecture/export_diagrams.py` (draw.io Desktop). Logos : [Simple Icons](https://simpleicons.org) (CC0) pour DuckDB, PostgreSQL, Apache Airflow, Apache Parquet et Qlik ; l'icône Power BI est fournie avec draw.io. Les marques appartiennent à leurs propriétaires.
+Ils sont générés par `architecture/build_diagrams.py` et exportés dans `docs/images/` par `architecture/export_diagrams.py` (draw.io Desktop). Logos : [Simple Icons](https://simpleicons.org) (CC0) pour DuckDB, PostgreSQL, Apache Airflow, et Apache Parquet ; l'icône Power BI est fournie avec draw.io. Les marques appartiennent à leurs propriétaires.
 
 ## Limites de l'expérimentation
 
 - Laboratoire personnel : les magasins, les ventes et les incidents sont fictifs (générateur déterministe) ; les mesures sont réelles et dépendent de la machine.
-- Qlik Sense et Power BI lisent le schéma `gold` ; leur connexion ne fait pas partie des mesures réalisées.
+- Power BI est l'outil de restitution cible : sa connexion au schéma `gold` n'a pas été testée et ne fait pas partie des mesures réalisées.
 - Un seul processus en écriture sur le fichier DuckDB : le DAG tourne avec `max_active_runs=1`.
 - Snowflake n'a pas été mesuré ; PostgreSQL a été comparé avec ses réglages par défaut, sans optimisation.
 - Les anomalies bloquées sont celles des scénarios testés ; d'autres anomalies demanderaient d'autres contrôles.

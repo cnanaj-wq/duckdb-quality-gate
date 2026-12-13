@@ -33,7 +33,6 @@ LOGO_COLOR = {
     "duckdb": "#000000",
     "postgresql": "#4169E1",
     "apacheairflow": "#017CEE",
-    "qlik": "#009848",
     "apacheparquet": "#50ABF1",
 }
 POWER_BI = "img/lib/azure2/analytics/Power_BI_Embedded.svg"  # Microsoft icon shipped with draw.io
@@ -163,12 +162,18 @@ class Diagram:
         print("written", self.name)
 
 
-def bi_pair(d, x, y, w, h):
-    """Qlik Sense and Power BI side by side in one consumer group."""
+def bi_layer(d, x, y, w, h):
+    """Decision layer: the quality gate does not depend on the BI tool; Power BI is the target tool."""
     group = d.box(x, y, w, h, "", color="blue")
-    half = (w - 30) / 2
-    d.box(x + 10, y + 10, half, h - 20, "Qlik Sense", color="blue", logo="qlik")
-    d.box(x + 20 + half, y + 10, half, h - 20, "Power BI", color="blue", image=POWER_BI)
+    d.text(x + 16, y + 6, w - 32, 24, "Decision layer · Data Visualization", size=13, color=MUTED, bold=True)
+    bx, by, bw, bh = x + 60, y + 34, w - 120, h - 46
+    d.box(bx, by, bw, bh, "Power BI", "target tool", color="blue")
+    icon = d._id()
+    d.add(
+        f'<mxCell id="{icon}" value="" style="shape=image;html=1;imageAspect=1;aspect=fixed;image={POWER_BI};" '
+        f'vertex="1" parent="1"><mxGeometry x="{bx + 28}" y="{by + (bh - 44) / 2}" width="44" height="44" '
+        f'as="geometry"/></mxCell>'
+    )
     return group
 
 
@@ -177,12 +182,12 @@ def bi_pair(d, x, y, w, h):
 
 def existing():
     d = Diagram("01_existing_architecture", 1500, 480)
-    d.header("01", "Existing architecture", "Files go straight from the stores to the dashboards")
+    d.header("01", "Existing architecture", "Files go straight from the stores to the decision layer")
     y, h, w = 170, 130, 230
     stores = d.box(40, y, w, h, "450 stores", "sales file + closing report, daily", logo="apacheparquet")
     airflow = d.box(380, y, w, h, "Airflow", "load the files", logo="apacheairflow")
     pg = d.box(720, y, w, h, "PostgreSQL", "sales tables", logo="postgresql")
-    bi = bi_pair(d, 1060, y - 10, 400, h + 20)
+    bi = bi_layer(d, 1060, y - 10, 400, h + 20)
     for i, (a, b, x) in enumerate([(stores, airflow, 325), (airflow, pg, 665), (pg, bi, 1005)], 1):
         d.arrow(a, b)
         d.step(x, y - 22, i)
@@ -242,7 +247,7 @@ def target():
     d.arrow(silver, checks, color="#8A6D00")
 
     pg = d.box(1320, y, 200, h, "PostgreSQL", "gold, run journal, freshness", logo="postgresql")
-    bi = bi_pair(d, 1320 - 10, 420, 400, 150)
+    bi = bi_layer(d, 1320 - 10, 420, 400, 150)
 
     d.arrow(stores, airflow)
     d.step(280, y - 22, 1)
@@ -261,7 +266,7 @@ def target():
         520,
         100,
         "<b>Responsibilities</b><br>Airflow: when and in which order<br>DuckDB: is the data right?<br>"
-        "PostgreSQL: what the dashboards may read",
+        "PostgreSQL: what the decision layer may read",
         size=14,
         color=MUTED,
     )
@@ -358,8 +363,8 @@ def recovery():
         340,
         1370,
         70,
-        "Meanwhile, dashboards keep the last certified version and say so",
-        "gold is never overwritten by a NO GO run; a banner shows &#8220;certified through 30 Nov&#8221;",
+        "Meanwhile, the decision layer keeps the last certified version",
+        "gold is never overwritten by a NO GO run; the freshness view reports &#8220;certified through 30 Nov&#8221;",
         color="grey",
     )
     d.save()

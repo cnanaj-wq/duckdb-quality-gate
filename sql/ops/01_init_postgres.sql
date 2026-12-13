@@ -1,4 +1,4 @@
--- PostgreSQL: gold layer read by Qlik Sense and Power BI, plus the run journal
+-- PostgreSQL: gold layer read by the decision layer (target BI tool: Power BI), plus the run journal
 CREATE SCHEMA IF NOT EXISTS gold;
 CREATE SCHEMA IF NOT EXISTS ops;
 

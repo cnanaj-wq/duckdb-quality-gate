@@ -61,7 +61,7 @@ PostgreSQL and Snowflake are excellent tools. The question is not which one is b
 
 Sources: [PostgreSQL COPY](https://www.postgresql.org/docs/17/sql-copy.html), [Snowflake compute cost](https://docs.snowflake.com/en/user-guide/cost-understanding-compute), [Snowflake loading](https://docs.snowflake.com/en/user-guide/data-load-overview), [DuckDB FAQ](https://duckdb.org/faq).
 
-**PostgreSQL is the BI serving layer in this architecture**: Qlik Sense and Power BI read it; I just don't ask it to scan millions of unvalidated lines. **Snowflake** fits when the data already lives there; I did not benchmark it, so I show no figures for it.
+**PostgreSQL is the BI serving layer in this architecture**: the decision layer reads it (Power BI is the target tool; that connection was not part of the tests); I just don't ask it to scan millions of unvalidated lines. **Snowflake** fits when the data already lives there; I did not benchmark it, so I show no figures for it.
 
 **The limits I accept.** A DuckDB file accepts one writing process at a time. Several processes can read it together only if they all open it read-only, and a process that holds the file for writing blocks the others from opening it; inside that one process, several threads may write ([concurrency](https://duckdb.org/docs/2.0/connect/concurrency.html)). So my DAG processes one business day at a time (`max_active_runs=1`). DuckDB is not used as the dashboard serving layer in this architecture, and its memory is the worker's memory.
 
@@ -79,8 +79,8 @@ Sources: [PostgreSQL COPY](https://www.postgresql.org/docs/17/sql-copy.html), [S
 
 - **Airflow** decides *when* and *in which order*.
 - **DuckDB** decides *whether the data is right*: bronze (raw lines, plus the list of files received), silver (typed, validated), then the checks.
-- **PostgreSQL** holds *what dashboards may read* (gold), the run journal and the freshness of the data.
-- **Qlik Sense and Power BI** read gold only.
+- **PostgreSQL** holds *what the decision layer may read* (gold), the run journal and the freshness of the data.
+- **The decision layer** reads gold only. Power BI is the target Data Visualization tool; the quality gate does not depend on it and would sit in the same place in front of any BI tool.
 
 ---
 
@@ -168,7 +168,7 @@ Three outcomes, all tested:
 
 This is the point. The missing Lyon store moved France's revenue by only −3.2 %: a trend check alone would miss it. **Only completeness separates "the store sold less" from "the store's file is missing".**
 
-**Freshness, shown to the reader.** Keeping the last certified version is not enough: the dashboard must say how old it is. A PostgreSQL view feeds a banner in Qlik Sense and Power BI; after the two blocked days it read:
+**Freshness, shown to the reader.** Keeping the last certified version is not enough: the dashboard must say how old it is. A PostgreSQL view gives the decision layer that date, whatever the BI tool; after the two blocked days it read:
 
 ```text
  certified_through | days_waiting

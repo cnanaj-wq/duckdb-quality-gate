@@ -1,28 +1,32 @@
 <p align="right"><a href="README.fr.md">FR</a> | <b>EN</b></p>
 
-<p align="center">
-  <img src="docs/images/02_target_architecture.png" alt="Target architecture: store files checked by a DuckDB quality gate before PostgreSQL, Qlik Sense and Power BI" width="100%" />
-</p>
+<img src="docs/images/category.svg" alt="DATA QUALITY &amp; GOVERNANCE" height="20" />
 
-<h1 align="center">DuckDB Quality Gate</h1>
+# DuckDB Quality Gate
 
-<p align="center">
-  <b>Ensuring Financial Data Reliability from Source to Dashboard.</b>
-</p>
+### Ensuring Financial Data Reliability from Source to Dashboard.
 
-<p align="center">
-  A successful data pipeline does not guarantee reliable business KPIs.<br/>
-  DuckDB Quality Gate automatically checks the financial data of 450 stores and approves or blocks its publication before it reaches Qlik Sense and Power BI.
-</p>
+A pipeline's technical success does not guarantee reliable business KPIs.
 
-<p align="center">
+DuckDB Quality Gate automates the checks on the financial data of 450 stores and makes their publication to the decision layer conditional on the results of the quality checks.
+
+<table>
+  <tr>
+    <td width="25%"><h3>450</h3>simulated stores</td>
+    <td width="25%"><h3>18 · 14</h3>countries · currencies</td>
+    <td width="25%"><h3>9.6 M</h3>lines tested</td>
+    <td width="25%"><h3>+2.8 s</h3>of extra run time</td>
+  </tr>
+</table>
+
+<p>
   <a href="https://github.com/cnanaj-wq/duckdb-quality-gate/actions/workflows/controle.yml"><img src="https://github.com/cnanaj-wq/duckdb-quality-gate/actions/workflows/controle.yml/badge.svg" alt="CI" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-1f6feb" alt="MIT licence" /></a>
   <img src="https://img.shields.io/badge/DuckDB-2.0.1-FFF000?logo=duckdb&logoColor=black" alt="DuckDB 2.0.1" />
   <img src="https://img.shields.io/badge/data-synthetic-1f6feb" alt="Synthetic data" />
 </p>
 
-<p align="center">
+<p>
   <a href="article/article_en.md"><b>Article (EN)</b></a>
   &nbsp;·&nbsp; <a href="article/article_fr.md"><b>Article (FR)</b></a>
   &nbsp;·&nbsp; <a href="#key-figures-and-results">Results</a>
@@ -30,6 +34,11 @@
   &nbsp;·&nbsp; <a href="#quick-start">Quick start</a>
   &nbsp;·&nbsp; <a href="CHANGELOG.md">Changelog</a>
 </p>
+
+<p>
+  <img src="docs/images/02_target_architecture.png" alt="Target architecture: store files checked by a DuckDB quality gate before PostgreSQL and the decision layer" width="100%" />
+</p>
+
 
 ## Business context: why this project
 
@@ -63,8 +72,10 @@ Three decisions are possible:
 | Decision | Effect |
 |---|---|
 | **GO** | The validated data is published to PostgreSQL (`gold`). |
-| **NO GO** | Publication is blocked; dashboards keep the last validated data. |
+| **NO GO** | Publication is blocked; the decision layer keeps the last validated data. |
 | **GO WITH ALERT** | The data is published with a business alert (for example a real sales drop). |
+
+The quality engine is **independent of the BI tool**: it decides before the decision layer, whatever Data Visualization tool reads it. Power BI is the target tool; its integration has not been tested yet.
 
 Every run is **logged** (decision, duration of each check, sample of the anomalies). The `gold.v_data_freshness` view shows how **fresh** the published data is. Once the source is fixed, the day is **replayed** without creating duplicates.
 
@@ -121,7 +132,7 @@ Raw results: [results/benchmark.json](results/benchmark.json) · chart data: [re
   <img src="docs/images/01_existing_architecture.png" alt="Existing architecture: files loaded and published without checks" width="100%" />
 </p>
 
-**Target architecture** (diagram at the top of the page): CSV / Parquet → DuckDB Bronze / Silver → Quality Gate → PostgreSQL Gold → Qlik Sense / Power BI, all orchestrated by Apache Airflow.
+**Target architecture** (diagram below the banner): CSV / Parquet → DuckDB Bronze / Silver → Quality Gate → PostgreSQL Gold → decision layer (Power BI, target tool), all orchestrated by Apache Airflow.
 
 ```mermaid
 flowchart LR
@@ -130,10 +141,10 @@ flowchart LR
   S --> G{"Quality gate<br/>4 checks"}
   G -- GO --> P["Gold<br/>PostgreSQL"]
   G -- NO GO --> J["Blocked<br/>journal, replay after fix"]
-  P --> D["Qlik Sense<br/>Power BI"]
+  P --> D["Decision layer<br/>Power BI (target tool)"]
 ```
 
-Airflow decides when; DuckDB decides whether the data is right; PostgreSQL, the BI serving layer, holds what dashboards may read (`gold`), the run journal and the freshness view `gold.v_data_freshness`.
+Airflow decides when; DuckDB decides whether the data is right; PostgreSQL, the BI serving layer, holds what BI tools may read (`gold`), the run journal and the freshness view `gold.v_data_freshness`.
 
 **GO / NO GO workflow**:
 
@@ -304,12 +315,12 @@ Editable in [app.diagrams.net](https://app.diagrams.net): open any `architecture
 | GO / NO GO workflow | [03_quality_gate_workflow.drawio](architecture/03_quality_gate_workflow.drawio) | [PNG](docs/images/03_quality_gate_workflow.png) · [SVG](docs/images/03_quality_gate_workflow.svg) |
 | Incident and recovery | [04_incident_recovery.drawio](architecture/04_incident_recovery.drawio) | [PNG](docs/images/04_incident_recovery.png) · [SVG](docs/images/04_incident_recovery.svg) |
 
-They are generated by `architecture/build_diagrams.py` and exported to `docs/images/` by `architecture/export_diagrams.py` (draw.io Desktop). Logos: [Simple Icons](https://simpleicons.org) (CC0) for DuckDB, PostgreSQL, Apache Airflow, Apache Parquet and Qlik; the Power BI icon ships with draw.io. Trademarks belong to their owners.
+They are generated by `architecture/build_diagrams.py` and exported to `docs/images/` by `architecture/export_diagrams.py` (draw.io Desktop). Logos: [Simple Icons](https://simpleicons.org) (CC0) for DuckDB, PostgreSQL, Apache Airflow, and Apache Parquet; the Power BI icon ships with draw.io. Trademarks belong to their owners.
 
 ## Limitations of the experiment
 
 - Personal lab: stores, sales and incidents are fictional (deterministic generator); measurements are real and depend on the machine.
-- Qlik Sense and Power BI read the `gold` schema; their connection is not part of the measurements.
+- Power BI is the target BI tool: its connection to the `gold` schema has not been tested and is not part of the measurements.
 - One DuckDB writer at a time: the DAG runs with `max_active_runs=1`.
 - Snowflake was not benchmarked; PostgreSQL was compared with default settings, not tuned.
 - The anomalies blocked are those of the tested scenarios; other anomalies would need other checks.

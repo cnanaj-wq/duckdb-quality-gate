@@ -61,7 +61,7 @@ PostgreSQL et Snowflake sont d'excellents outils. La question n'est pas de savoi
 
 Sources : [PostgreSQL COPY](https://www.postgresql.org/docs/17/sql-copy.html), [coût de calcul Snowflake](https://docs.snowflake.com/en/user-guide/cost-understanding-compute), [chargement Snowflake](https://docs.snowflake.com/en/user-guide/data-load-overview), [FAQ DuckDB](https://duckdb.org/faq).
 
-**PostgreSQL est la couche de restitution BI dans cette architecture** : Qlik Sense et Power BI le lisent ; je ne lui demande simplement pas de parcourir des millions de lignes non validées. **Snowflake** convient quand les données y sont déjà ; je ne l'ai pas mesuré, donc je ne donne aucun chiffre le concernant.
+**PostgreSQL est la couche de restitution BI dans cette architecture** : la couche décisionnelle le lit (Power BI est l'outil cible ; cette connexion ne faisait pas partie des tests) ; je ne lui demande simplement pas de parcourir des millions de lignes non validées. **Snowflake** convient quand les données y sont déjà ; je ne l'ai pas mesuré, donc je ne donne aucun chiffre le concernant.
 
 **Les limites que j'accepte.** Un fichier DuckDB n'accepte qu'un seul processus en écriture à la fois. Plusieurs processus ne peuvent le lire ensemble que s'ils l'ouvrent tous en lecture seule, et un processus qui le tient en écriture empêche les autres de l'ouvrir ; à l'intérieur de ce processus, plusieurs threads peuvent écrire ([concurrence](https://duckdb.org/docs/2.0/connect/concurrency.html)). Mon DAG traite donc une journée métier à la fois (`max_active_runs=1`). DuckDB n'est pas utilisé comme couche de restitution des tableaux de bord dans cette architecture, et sa mémoire est celle du worker.
 
@@ -79,8 +79,8 @@ Sources : [PostgreSQL COPY](https://www.postgresql.org/docs/17/sql-copy.html), [
 
 - **Airflow** décide *quand* et *dans quel ordre*.
 - **DuckDB** décide *si la donnée est juste* : bronze (lignes brutes et liste des fichiers reçus), silver (typée, validée), puis les contrôles.
-- **PostgreSQL** contient *ce que les tableaux de bord ont le droit de lire* (gold), le journal des exécutions et la fraîcheur des données.
-- **Qlik Sense et Power BI** ne lisent que gold.
+- **PostgreSQL** contient *ce que la couche décisionnelle a le droit de lire* (gold), le journal des exécutions et la fraîcheur des données.
+- **La couche décisionnelle** ne lit que gold. Power BI est l'outil de Data Visualization cible ; la quality gate n'en dépend pas et se placerait au même endroit devant n'importe quel outil BI.
 
 ---
 
@@ -168,7 +168,7 @@ Trois issues, toutes testées :
 
 C'est tout l'enjeu. Le magasin de Lyon manquant n'a fait varier le chiffre d'affaires de la France que de −3,2 % : un contrôle de tendance seul ne l'aurait pas vu. **Seule la complétude distingue « le magasin a moins vendu » de « le fichier du magasin manque ».**
 
-**La fraîcheur, montrée au lecteur.** Garder la dernière version certifiée ne suffit pas : le tableau de bord doit dire de quand elle date. Une vue PostgreSQL alimente un bandeau dans Qlik Sense et Power BI ; après les deux journées bloquées, elle indiquait :
+**La fraîcheur, montrée au lecteur.** Garder la dernière version certifiée ne suffit pas : le tableau de bord doit dire de quand elle date. Une vue PostgreSQL fournit cette date à la couche décisionnelle, quel que soit l'outil BI ; après les deux journées bloquées, elle indiquait :
 
 ```text
  certified_through | days_waiting
