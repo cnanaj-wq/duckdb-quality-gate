@@ -22,8 +22,19 @@ def day(tmp_path, monkeypatch):
     stores, products = gen.load_reference()
 
     def run(missing=(), duplicate=(), zero_sales=(), no_report=(), tweak=None):
-        gen.write_day(DAY, stores, products, qg.LANDING, tmp_path / "truth", set(missing),
-                      set(duplicate), {}, scale=0.05, zero_sales=set(zero_sales), no_report=set(no_report))
+        gen.write_day(
+            DAY,
+            stores,
+            products,
+            qg.LANDING,
+            tmp_path / "truth",
+            set(missing),
+            set(duplicate),
+            {},
+            scale=0.05,
+            zero_sales=set(zero_sales),
+            no_report=set(no_report),
+        )
         con = qg.connect(attach_postgres=False)
         qg.load_bronze(con, DAY)
         qg.build_silver(con, DAY)
@@ -75,19 +86,24 @@ def test_duplicate_file_blocks(day):
 
 def test_same_ticket_number_in_two_stores_is_not_a_duplicate(day):
     # Strip the store prefix: ticket numbers now repeat across stores, as in many POS systems
-    _, results = day(tweak="UPDATE silver.sales_lines SET transaction_id = "
-                           "regexp_replace(transaction_id, '^S[0-9]+-', '')")
+    _, results = day(
+        tweak="UPDATE silver.sales_lines SET transaction_id = regexp_replace(transaction_id, '^S[0-9]+-', '')"
+    )
     assert results["duplicates"].status == "PASS"
 
 
 def test_bronze_and_silver_are_idempotent(day):
     con, _ = day()
-    before = con.execute("SELECT (SELECT count(*) FROM bronze.sales_lines), "
-                         "(SELECT count(*) FROM silver.sales_lines), "
-                         "(SELECT count(*) FROM bronze.landed_files)").fetchone()
+    before = con.execute(
+        "SELECT (SELECT count(*) FROM bronze.sales_lines), "
+        "(SELECT count(*) FROM silver.sales_lines), "
+        "(SELECT count(*) FROM bronze.landed_files)"
+    ).fetchone()
     qg.load_bronze(con, DAY)
     qg.build_silver(con, DAY)
-    after = con.execute("SELECT (SELECT count(*) FROM bronze.sales_lines), "
-                        "(SELECT count(*) FROM silver.sales_lines), "
-                        "(SELECT count(*) FROM bronze.landed_files)").fetchone()
+    after = con.execute(
+        "SELECT (SELECT count(*) FROM bronze.sales_lines), "
+        "(SELECT count(*) FROM silver.sales_lines), "
+        "(SELECT count(*) FROM bronze.landed_files)"
+    ).fetchone()
     assert before == after

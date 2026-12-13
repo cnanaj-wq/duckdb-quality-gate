@@ -40,9 +40,20 @@ REFERENCE = ROOT / "data" / "reference"
 
 # Rough price level of each currency compared with the catalogue (cosmetic only).
 CURRENCY_FACTOR = {
-    "USD": 1, "CAD": 1.35, "EUR": 0.92, "GBP": 0.79, "JPY": 150, "KRW": 1300,
-    "CNY": 7.2, "INR": 83, "IDR": 15500, "VND": 24500, "THB": 35, "MXN": 17,
-    "AED": 3.67, "SAR": 3.75,
+    "USD": 1,
+    "CAD": 1.35,
+    "EUR": 0.92,
+    "GBP": 0.79,
+    "JPY": 150,
+    "KRW": 1300,
+    "CNY": 7.2,
+    "INR": 83,
+    "IDR": 15500,
+    "VND": 24500,
+    "THB": 35,
+    "MXN": 17,
+    "AED": 3.67,
+    "SAR": 3.75,
 }
 WEEKDAY_FACTOR = [0.85, 0.90, 0.95, 1.00, 1.10, 1.35, 0.85]  # Monday .. Sunday
 PAYMENT_METHODS = ["Visa", "Mastercard", "Cash", "Apple Pay", "Google Pay"]
@@ -85,22 +96,25 @@ def store_day_lines(store, products, day, drop_ratio, scale=1.0):
     transaction_id = np.char.add(prefix, np.char.zfill(ticket_idx.astype(str), 5))
     payments = np.array(PAYMENT_METHODS)[rng.integers(0, len(PAYMENT_METHODS), n_tickets)][ticket_idx]
 
-    return pa.table({
-        "transaction_id": pa.array(transaction_id.tolist(), pa.string()),
-        "line_no": pa.array(line_no, pa.int32()),
-        "store_id": [store["store_id"]] * n_lines,
-        "sold_at": pa.array(opening + seconds.astype("timedelta64[s]"), pa.timestamp("s")),
-        "product_id": [products[i]["product_id"] for i in product_pos],
-        "quantity": pa.array(quantity, pa.int32()),
-        "unit_price": unit_price,
-        "line_amount": line_amount,
-        "currency": [store["currency"]] * n_lines,
-        "payment_method": payments.tolist(),
-    })
+    return pa.table(
+        {
+            "transaction_id": pa.array(transaction_id.tolist(), pa.string()),
+            "line_no": pa.array(line_no, pa.int32()),
+            "store_id": [store["store_id"]] * n_lines,
+            "sold_at": pa.array(opening + seconds.astype("timedelta64[s]"), pa.timestamp("s")),
+            "product_id": [products[i]["product_id"] for i in product_pos],
+            "quantity": pa.array(quantity, pa.int32()),
+            "unit_price": unit_price,
+            "line_amount": line_amount,
+            "currency": [store["currency"]] * n_lines,
+            "payment_method": payments.tolist(),
+        }
+    )
 
 
-def write_day(day, stores, products, landing, truth_dir, missing, duplicate, drops, scale=1.0,
-              zero_sales=(), no_report=()):
+def write_day(
+    day, stores, products, landing, truth_dir, missing, duplicate, drops, scale=1.0, zero_sales=(), no_report=()
+):
     day_dir = landing / f"business_date={day.isoformat()}"
     if day_dir.exists():
         shutil.rmtree(day_dir)
@@ -164,9 +178,19 @@ def main():
     stores, products = load_reference()
     for offset in range(args.days):
         day = args.start + timedelta(days=offset)
-        n = write_day(day, stores, products, args.landing, args.truth,
-                      set(args.missing_store), set(args.duplicate_store), drops, args.scale,
-                      set(args.zero_sales_store), set(args.no_report_store))
+        n = write_day(
+            day,
+            stores,
+            products,
+            args.landing,
+            args.truth,
+            set(args.missing_store),
+            set(args.duplicate_store),
+            drops,
+            args.scale,
+            set(args.zero_sales_store),
+            set(args.no_report_store),
+        )
         print(f"{day}  {n:>9,} lines written")
 
 

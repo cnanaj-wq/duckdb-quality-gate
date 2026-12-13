@@ -17,8 +17,9 @@ DRAWIO = Path(os.environ["LOCALAPPDATA"]) / "Programs" / "draw.io" / "draw.io.ex
 
 
 def drawio(*args):
-    subprocess.run([str(DRAWIO), "--force-device-scale-factor=1", "--export", *map(str, args)],
-                   check=True, capture_output=True)
+    subprocess.run(
+        [str(DRAWIO), "--force-device-scale-factor=1", "--export", *map(str, args)], check=True, capture_output=True
+    )
 
 
 def light_only(svg_file):

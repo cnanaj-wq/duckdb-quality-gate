@@ -40,8 +40,11 @@ SCENARIOS = [
 ]
 TARGETS = {
     "with_gate": {"db": "sales", "warehouse": ROOT / "warehouse" / "lakehouse.duckdb", "flag": []},
-    "without_gate": {"db": "sales_nogate", "warehouse": ROOT / "warehouse" / "lakehouse_nogate.duckdb",
-                     "flag": ["--no-gate"]},
+    "without_gate": {
+        "db": "sales_nogate",
+        "warehouse": ROOT / "warehouse" / "lakehouse_nogate.duckdb",
+        "flag": ["--no-gate"],
+    },
 }
 
 
@@ -64,8 +67,18 @@ def reset():
     # DROP/CREATE DATABASE cannot run in a transaction: use psql inside the container.
     for t in TARGETS.values():
         for stmt in (f"DROP DATABASE IF EXISTS {t['db']} WITH (FORCE)", f"CREATE DATABASE {t['db']}"):
-            sh(["docker", "compose", "exec", "-T", "postgres", "sh", "-c",
-                f'psql -U "$POSTGRES_USER" -d postgres -c "{stmt}"'])
+            sh(
+                [
+                    "docker",
+                    "compose",
+                    "exec",
+                    "-T",
+                    "postgres",
+                    "sh",
+                    "-c",
+                    f'psql -U "$POSTGRES_USER" -d postgres -c "{stmt}"',
+                ]
+            )
         Path(t["warehouse"]).unlink(missing_ok=True)
 
 
@@ -82,11 +95,14 @@ def gold_snapshot(name, dates):
     con = duckdb.connect()
     con.execute("LOAD postgres;")
     con.execute(f"ATTACH '{conninfo}' AS pg (TYPE postgres, READ_ONLY)")
-    rows = con.execute("""
+    rows = con.execute(
+        """
         SELECT CAST(business_date AS VARCHAR), currency, sum(revenue)::DOUBLE, count(*)
         FROM pg.gold.daily_store_sales
         WHERE CAST(business_date AS VARCHAR) IN (SELECT unnest(?))
-        GROUP BY ALL""", [dates]).fetchall()
+        GROUP BY ALL""",
+        [dates],
+    ).fetchall()
     con.close()
     return {(d, c): (rev, n) for d, c, rev, n in rows}
 
@@ -102,16 +118,21 @@ def pg_query(name, sql):
 
 
 FRESHNESS = "SELECT * FROM gold.v_data_freshness"
-GOLD_DAY = ("SELECT count(*) AS stores, sum(lines) AS lines, sum(revenue) AS revenue, "
-            "min(run_id) AS run_id FROM gold.daily_store_sales WHERE business_date = '2026-12-02'")
+GOLD_DAY = (
+    "SELECT count(*) AS stores, sum(lines) AS lines, sum(revenue) AS revenue, "
+    "min(run_id) AS run_id FROM gold.daily_store_sales WHERE business_date = '2026-12-02'"
+)
 
 
 def truth(dates):
     con = duckdb.connect()
     files = [str(ROOT / "data" / "truth" / f"{d}.csv") for d in dates]
-    rows = con.execute("""
+    rows = con.execute(
+        """
         SELECT CAST(business_date AS VARCHAR), currency, sum(total_amount)::DOUBLE, count(*)
-        FROM read_csv(?, header = true) GROUP BY ALL""", [files]).fetchall()
+        FROM read_csv(?, header = true) GROUP BY ALL""",
+        [files],
+    ).fetchall()
     return {(d, c): (rev, n) for d, c, rev, n in rows}
 
 
@@ -125,15 +146,29 @@ def compare(dates, label):
             published = {c: v for (dd, c), v in snap.items() if dd == d}
             expected = {c: v for (dd, c), v in real.items() if dd == d}
             if not published:
-                table.append({"date": d, "pipeline": name, "status": "not published",
-                              "stores": 0, "wrong_currencies": None, "max_error_pct": None})
+                table.append(
+                    {
+                        "date": d,
+                        "pipeline": name,
+                        "status": "not published",
+                        "stores": 0,
+                        "wrong_currencies": None,
+                        "max_error_pct": None,
+                    }
+                )
                 continue
             errors = {c: round(100 * (published.get(c, (0, 0))[0] / v[0] - 1), 2) for c, v in expected.items()}
             wrong = {c: e for c, e in errors.items() if abs(e) >= 0.01}
-            table.append({"date": d, "pipeline": name, "status": "published",
-                          "stores": sum(n for _, n in published.values()),
-                          "wrong_currencies": wrong,
-                          "max_error_pct": max(errors.values(), key=abs)})
+            table.append(
+                {
+                    "date": d,
+                    "pipeline": name,
+                    "status": "published",
+                    "stores": sum(n for _, n in published.values()),
+                    "wrong_currencies": wrong,
+                    "max_error_pct": max(errors.values(), key=abs),
+                }
+            )
     print(f"\n== Dashboard vs reality ({label})")
     for row in table:
         print("  ", row)
@@ -151,8 +186,7 @@ def main():
     print("2. Publish the 28-day history in both pipelines")
     for name in TARGETS:
         run_pipeline(name, ["--init"], "init")
-        report[f"history_{name}"] = run_pipeline(name, ["--start", HISTORY[0], "--days", str(HISTORY[1])],
-                                                 "history")
+        report[f"history_{name}"] = run_pipeline(name, ["--start", HISTORY[0], "--days", str(HISTORY[1])], "history")
 
     print("3. Scenarios: same files, two pipelines")
     for day, label, incident in SCENARIOS:
@@ -178,11 +212,16 @@ def main():
     second_run = run_pipeline("with_gate", ["--date", "2026-12-02"], "2026-12-02_replay2")[0]
     second = pg_query("with_gate", GOLD_DAY)[0]
     same = {k: first[k] == second[k] for k in ("stores", "lines", "revenue")}
-    report["idempotence"] = {"first": first, "second": second, "second_run": second_run,
-                             "identical": all(same.values())}
+    report["idempotence"] = {
+        "first": first,
+        "second": second,
+        "second_run": second_run,
+        "identical": all(same.values()),
+    }
     print("  ", report["idempotence"]["identical"], first, second)
-    report["day_status"] = pg_query("with_gate", "SELECT * FROM ops.v_day_status "
-                                                  "WHERE business_date >= '2026-11-30' ORDER BY 1")
+    report["day_status"] = pg_query(
+        "with_gate", "SELECT * FROM ops.v_day_status WHERE business_date >= '2026-11-30' ORDER BY 1"
+    )
 
     (RESULTS / "experiment.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     print("\nSaved results/experiment.json")

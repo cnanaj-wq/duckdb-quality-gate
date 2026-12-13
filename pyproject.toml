@@ -1,0 +1,18 @@
+[project]
+name = "duckdb-quality-gate"
+version = "1.0.0"
+description = "Data quality gate with DuckDB, Airflow and PostgreSQL: Go / No Go before publishing KPIs"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Cédric NANA" }]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "SIM", "UP"]
+ignore = ["E402", "B905"]  # scripts add the project root to sys.path before importing it
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

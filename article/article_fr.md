@@ -265,7 +265,7 @@ Je choisirais autrement si de nombreux processus devaient écrire en même temps
 
 Ce que je retiens de cette expérimentation n'est pas un record de vitesse mais une habitude : **ne jamais publier un KPI qui n'a pas été vérifié par rapport à ce que la source a déclaré, et toujours montrer sa fraîcheur.** DuckDB rend cette habitude peu coûteuse.
 
-Code, générateur de données, tests, DAG Airflow, sources draw.io et résultats bruts derrière chaque graphique : **[github.com/cnanaj-wq/duckdb-quality-gate](https://github.com/cnanaj-wq/duckdb-quality-gate)** <!-- TODO : confirmer une fois le dépôt publié -->
+Code, générateur de données, tests, DAG Airflow, sources draw.io et résultats bruts derrière chaque graphique : **[github.com/cnanaj-wq/duckdb-quality-gate](https://github.com/cnanaj-wq/duckdb-quality-gate)**
 
 ---
 

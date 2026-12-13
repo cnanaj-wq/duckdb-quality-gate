@@ -265,7 +265,7 @@ I would choose differently when many processes must write at once, when data alr
 
 What I keep from this experiment is not a speed record but a habit: **never publish a KPI that hasn't been checked against what the source declared, and always show how fresh it is.** DuckDB makes that habit cheap.
 
-Code, data generator, tests, Airflow DAG, draw.io sources and the raw results behind every chart: **[github.com/cnanaj-wq/duckdb-quality-gate](https://github.com/cnanaj-wq/duckdb-quality-gate)** <!-- TODO: confirm once the repository is published -->
+Code, data generator, tests, Airflow DAG, draw.io sources and the raw results behind every chart: **[github.com/cnanaj-wq/duckdb-quality-gate](https://github.com/cnanaj-wq/duckdb-quality-gate)**
 
 ---
 

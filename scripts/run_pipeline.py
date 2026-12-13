@@ -1,9 +1,9 @@
 """Run the pipeline for one or several business dates.
 
-  python scripts/run_pipeline.py --init                       create the PostgreSQL schemas
-  python scripts/run_pipeline.py --date 2026-11-30            bronze -> silver -> gate -> gold
-  python scripts/run_pipeline.py --date 2026-11-30 --no-gate  same pipeline without the gate
-  python scripts/run_pipeline.py --start 2026-11-02 --days 28 publish a history
+python scripts/run_pipeline.py --init                       create the PostgreSQL schemas
+python scripts/run_pipeline.py --date 2026-11-30            bronze -> silver -> gate -> gold
+python scripts/run_pipeline.py --date 2026-11-30 --no-gate  same pipeline without the gate
+python scripts/run_pipeline.py --start 2026-11-02 --days 28 publish a history
 """
 
 import argparse

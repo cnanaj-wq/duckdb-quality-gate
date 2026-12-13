@@ -58,8 +58,17 @@ def render(rows, path, wrap=34):
             ax.add_patch(plt.Rectangle((0, 0), total, h, color=HEAD_BG, zorder=0))
         x = 0
         for i, cell in enumerate(row):
-            ax.text(x + 1, y + 0.3, "\n".join(cell), va="top", ha="left", fontsize=11.5, color=INK,
-                    linespacing=1.35, fontweight="bold" if r == 0 or bold[r][i] else "normal")
+            ax.text(
+                x + 1,
+                y + 0.3,
+                "\n".join(cell),
+                va="top",
+                ha="left",
+                fontsize=11.5,
+                color=INK,
+                linespacing=1.35,
+                fontweight="bold" if r == 0 or bold[r][i] else "normal",
+            )
             x += widths[i]
         y += h
         ax.plot([0, total], [y, y], color=INK if r == 0 else LINE, lw=1.2 if r == 0 else 0.8)
@@ -69,6 +78,7 @@ def render(rows, path, wrap=34):
 
 if __name__ == "__main__":
     import sys
+
     lang = sys.argv[1] if len(sys.argv) > 1 else "en"
     suffix = "" if lang == "en" else f"_{lang}"
     OUT.mkdir(parents=True, exist_ok=True)

@@ -61,6 +61,7 @@ class RunReport:
 
 # --------------------------------------------------------------------------- helpers
 
+
 def load_env():
     """Read .env when running outside Docker (Docker passes the variables itself)."""
     env_file = ROOT / ".env"
@@ -73,9 +74,11 @@ def load_env():
 
 def pg_conninfo():
     load_env()
-    return (f"host={os.environ['PG_HOST']} port={os.environ['PG_PORT']} "
-            f"dbname={os.environ['POSTGRES_DB']} user={os.environ['POSTGRES_USER']} "
-            f"password={os.environ['POSTGRES_PASSWORD']}")
+    return (
+        f"host={os.environ['PG_HOST']} port={os.environ['PG_PORT']} "
+        f"dbname={os.environ['POSTGRES_DB']} user={os.environ['POSTGRES_USER']} "
+        f"password={os.environ['POSTGRES_PASSWORD']}"
+    )
 
 
 def statements(path, **paths):
@@ -94,8 +97,7 @@ def run_sql(con, path, params=None, **paths):
 def connect(attach_postgres=True):
     WAREHOUSE.parent.mkdir(exist_ok=True)
     con = duckdb.connect(str(WAREHOUSE))
-    run_sql(con, SQL / "ref" / "01_init_duckdb.sql",
-            reference=(ROOT / "data" / "reference").as_posix())
+    run_sql(con, SQL / "ref" / "01_init_duckdb.sql", reference=(ROOT / "data" / "reference").as_posix())
     if attach_postgres:
         con.execute("INSTALL postgres; LOAD postgres;")
         con.execute(f"ATTACH '{pg_conninfo()}' AS pg (TYPE postgres)")
@@ -108,8 +110,9 @@ def init_postgres(con):
         escaped = stmt.replace("'", "''")
         con.execute(f"CALL postgres_execute('pg', '{escaped}')")
     con.execute("DELETE FROM pg.gold.dim_store")
-    con.execute("INSERT INTO pg.gold.dim_store SELECT store_id, store_name, city, country, "
-                "currency, is_active FROM ref.stores")
+    con.execute(
+        "INSERT INTO pg.gold.dim_store SELECT store_id, store_name, city, country, currency, is_active FROM ref.stores"
+    )
 
 
 class PeakMemory:
@@ -143,6 +146,7 @@ class PeakMemory:
 
 # --------------------------------------------------------------------------- layers
 
+
 def load_bronze(con, business_date):
     day_dir = LANDING / f"business_date={business_date}"
     sales_dir = day_dir / "sales"
@@ -150,22 +154,25 @@ def load_bronze(con, business_date):
         raise FileNotFoundError(f"No landing folder for {business_date}")
     params = {"business_date": business_date}
     run_sql(con, SQL / "bronze" / "01_load_sales.sql", params, sales_dir=sales_dir.as_posix())
-    run_sql(con, SQL / "bronze" / "02_load_controls.sql", params,
-            controls_dir=(day_dir / "controls").as_posix())
-    run_sql(con, SQL / "bronze" / "03_inventory.sql", params, sales_dir=sales_dir.as_posix(),
-            controls_dir=(day_dir / "controls").as_posix())
-    return con.execute("SELECT count(*) FROM bronze.sales_lines WHERE business_date = ?",
-                       [business_date]).fetchone()[0]
+    run_sql(con, SQL / "bronze" / "02_load_controls.sql", params, controls_dir=(day_dir / "controls").as_posix())
+    run_sql(
+        con,
+        SQL / "bronze" / "03_inventory.sql",
+        params,
+        sales_dir=sales_dir.as_posix(),
+        controls_dir=(day_dir / "controls").as_posix(),
+    )
+    return con.execute("SELECT count(*) FROM bronze.sales_lines WHERE business_date = ?", [business_date]).fetchone()[0]
 
 
 def build_silver(con, business_date):
     params = {"business_date": business_date}
     run_sql(con, SQL / "silver" / "01_build_sales.sql", params)
     run_sql(con, SQL / "silver" / "02_build_controls.sql", params)
-    kept = con.execute("SELECT count(*) FROM silver.sales_lines WHERE business_date = ?",
-                       [business_date]).fetchone()[0]
-    rejected = con.execute("SELECT count(*) FROM silver.rejected_lines WHERE business_date = ?",
-                           [business_date]).fetchone()[0]
+    kept = con.execute("SELECT count(*) FROM silver.sales_lines WHERE business_date = ?", [business_date]).fetchone()[0]
+    rejected = con.execute(
+        "SELECT count(*) FROM silver.rejected_lines WHERE business_date = ?", [business_date]
+    ).fetchone()[0]
     return kept, rejected
 
 
@@ -197,25 +204,40 @@ def decide(results):
 def publish_gold(con, business_date, run_id, decision):
     params = {"business_date": business_date, "run_id": run_id, "decision": decision}
     run_sql(con, SQL / "gold" / "01_publish.sql", params)
-    return con.execute("SELECT count(*) FROM pg.gold.daily_store_sales WHERE business_date = ?",
-                       [business_date]).fetchone()[0]
+    return con.execute(
+        "SELECT count(*) FROM pg.gold.daily_store_sales WHERE business_date = ?", [business_date]
+    ).fetchone()[0]
 
 
 def write_journal(con, report, started_at):
     t = report.timings_s
     con.execute(
         "INSERT INTO pg.ops.quality_runs VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-        [report.run_id, report.business_date, report.mode, report.decision, started_at,
-         datetime.now(UTC), report.bronze_rows, report.silver_rows,
-         report.rejected_rows, report.gold_rows, t.get("total"), t.get("gate"),
-         report.peak_memory_mb])
+        [
+            report.run_id,
+            report.business_date,
+            report.mode,
+            report.decision,
+            started_at,
+            datetime.now(UTC),
+            report.bronze_rows,
+            report.silver_rows,
+            report.rejected_rows,
+            report.gold_rows,
+            t.get("total"),
+            t.get("gate"),
+            report.peak_memory_mb,
+        ],
+    )
     for c in report.checks:
-        con.execute("INSERT INTO pg.ops.quality_checks VALUES (?, ?, ?, ?, ?, ?)",
-                    [report.run_id, c["name"], c["status"], c["blocking"], c["issues"],
-                     str(c["sample"])[:2000]])
+        con.execute(
+            "INSERT INTO pg.ops.quality_checks VALUES (?, ?, ?, ?, ?, ?)",
+            [report.run_id, c["name"], c["status"], c["blocking"], c["issues"], str(c["sample"])[:2000]],
+        )
 
 
 # --------------------------------------------------------------------------- run
+
 
 def run(business_date, with_gate=True):
     """Run the whole pipeline for one business date and return a RunReport."""

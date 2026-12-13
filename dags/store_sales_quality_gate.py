@@ -75,8 +75,7 @@ def store_sales_quality_gate():
     @task
     def block_publication(gate):
         failed = [c["name"] for c in gate["checks"] if c["status"] == "FAIL"]
-        log.error("Publication blocked for %s: %s. Gold keeps the last validated version.",
-                  business_date(), failed)
+        log.error("Publication blocked for %s: %s. Gold keeps the last validated version.", business_date(), failed)
         return failed
 
     @task(trigger_rule=TriggerRule.ALL_DONE)

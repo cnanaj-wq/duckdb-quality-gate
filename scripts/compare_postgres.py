@@ -81,8 +81,10 @@ def timed(fn):
 
 def main():
     qg.load_env()
-    conninfo = (f"host={os.environ['PG_HOST']} port={os.environ['PG_PORT']} dbname=sales_bench "
-                f"user={os.environ['POSTGRES_USER']} password={os.environ['POSTGRES_PASSWORD']}")
+    conninfo = (
+        f"host={os.environ['PG_HOST']} port={os.environ['PG_PORT']} dbname=sales_bench "
+        f"user={os.environ['POSTGRES_USER']} password={os.environ['POSTGRES_PASSWORD']}"
+    )
     results = []
     for scale in SCALES:
         folder = ROOT / "data" / "bench" / f"scale_{scale}"
@@ -91,49 +93,73 @@ def main():
         # 1. Export silver once (same data for both engines)
         lines_csv, controls_csv = folder / "silver_lines.csv", folder / "silver_controls.csv"
         files_csv = folder / "landed_files.csv"
-        duck.execute(f"COPY (SELECT * FROM silver.sales_lines WHERE business_date = '{DAY}') "
-                     f"TO '{lines_csv.as_posix()}' (HEADER)")
-        duck.execute(f"COPY (SELECT * FROM silver.store_controls WHERE business_date = '{DAY}') "
-                     f"TO '{controls_csv.as_posix()}' (HEADER)")
-        duck.execute(f"COPY (SELECT * FROM bronze.landed_files WHERE business_date = '{DAY}') "
-                     f"TO '{files_csv.as_posix()}' (HEADER)")
+        duck.execute(
+            f"COPY (SELECT * FROM silver.sales_lines WHERE business_date = '{DAY}') "
+            f"TO '{lines_csv.as_posix()}' (HEADER)"
+        )
+        duck.execute(
+            f"COPY (SELECT * FROM silver.store_controls WHERE business_date = '{DAY}') "
+            f"TO '{controls_csv.as_posix()}' (HEADER)"
+        )
+        duck.execute(
+            f"COPY (SELECT * FROM bronze.landed_files WHERE business_date = '{DAY}') "
+            f"TO '{files_csv.as_posix()}' (HEADER)"
+        )
         rows = duck.execute(f"SELECT count(*) FROM silver.sales_lines WHERE business_date = '{DAY}'").fetchone()[0]
         for f in (lines_csv, controls_csv, files_csv):
-            subprocess.run(["docker", "compose", "cp", str(f), f"postgres:/tmp/{f.name}"], cwd=ROOT, check=True,
-                           capture_output=True)
+            subprocess.run(
+                ["docker", "compose", "cp", str(f), f"postgres:/tmp/{f.name}"],
+                cwd=ROOT,
+                check=True,
+                capture_output=True,
+            )
 
         # 2. Load PostgreSQL (COPY) and refresh statistics
         with psycopg.connect(conninfo, autocommit=True) as pg:
             pg.execute(PG_DDL)
-            with open(ROOT / "data" / "reference" / "stores.csv", encoding="utf-8") as f:
-                with pg.cursor().copy("COPY cmp.stores FROM STDIN CSV HEADER") as cp:
-                    cp.write(f.read())
-            load_s = timed(lambda: pg.execute(
-                "COPY cmp.sales_lines FROM '/tmp/silver_lines.csv' CSV HEADER"))
+            with (
+                open(ROOT / "data" / "reference" / "stores.csv", encoding="utf-8") as f,
+                pg.cursor().copy("COPY cmp.stores FROM STDIN CSV HEADER") as cp,
+            ):
+                cp.write(f.read())
+            load_s = timed(lambda: pg.execute("COPY cmp.sales_lines FROM '/tmp/silver_lines.csv' CSV HEADER"))
             pg.execute("COPY cmp.store_controls FROM '/tmp/silver_controls.csv' CSV HEADER")
             pg.execute("COPY cmp.landed_files FROM '/tmp/landed_files.csv' CSV HEADER")
             analyze_s = timed(lambda: pg.execute("ANALYZE cmp.sales_lines"))
 
-            entry = {"scale": scale, "rows": rows,
-                     "postgres_load_s": round(load_s, 3), "postgres_analyze_s": round(analyze_s, 3),
-                     "checks": {}}
+            entry = {
+                "scale": scale,
+                "rows": rows,
+                "postgres_load_s": round(load_s, 3),
+                "postgres_analyze_s": round(analyze_s, 3),
+                "checks": {},
+            }
+
             # 3. Checks, alternating engines, median of REPEAT runs
-            def run_checks(label):
+            def run_checks(label, entry=entry, duck=duck):
                 for name, sql in PG_CHECKS.items():
                     (duck_sql,) = qg.statements(qg.SQL / "gate" / DUCK_CHECKS[name])
                     pg_times, duck_times = [], []
                     for _ in range(REPEAT):
-                        pg_times.append(timed(lambda: pg.execute(sql, {"d": DAY}).fetchall()))
-                        duck_times.append(timed(lambda: duck.execute(duck_sql, {"business_date": DAY}).fetchall()))
+                        pg_times.append(timed(lambda sql=sql: pg.execute(sql, {"d": DAY}).fetchall()))
+                        duck_times.append(timed(lambda q=duck_sql: duck.execute(q, {"business_date": DAY}).fetchall()))
                     c = entry["checks"].setdefault(name, {})
                     c["duckdb_s"] = round(statistics.median(duck_times), 3)
                     c[label] = round(statistics.median(pg_times), 3)
 
             run_checks("postgres_default_s")
-            entry["postgres_index_build_s"] = round(timed(lambda: (
-                pg.execute("CREATE INDEX ON cmp.sales_lines (business_date, store_id)"),
-                pg.execute("CREATE INDEX ON cmp.sales_lines (business_date, store_id, transaction_id, line_no)"),
-                pg.execute("ANALYZE cmp.sales_lines"))), 3)
+            entry["postgres_index_build_s"] = round(
+                timed(
+                    lambda: (
+                        pg.execute("CREATE INDEX ON cmp.sales_lines (business_date, store_id)"),
+                        pg.execute(
+                            "CREATE INDEX ON cmp.sales_lines (business_date, store_id, transaction_id, line_no)"
+                        ),
+                        pg.execute("ANALYZE cmp.sales_lines"),
+                    )
+                ),
+                3,
+            )
             run_checks("postgres_indexed_s")
             for key in ("duckdb_s", "postgres_default_s", "postgres_indexed_s"):
                 entry[f"total_{key}"] = round(sum(c[key] for c in entry["checks"].values()), 3)
