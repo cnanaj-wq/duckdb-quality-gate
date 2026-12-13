@@ -1,3 +1,5 @@
+<p align="right"><b>FR</b> | <a href="README.md">EN</a></p>
+
 <p align="center">
   <img src="docs/images/02_target_architecture.png" alt="Architecture cible : les fichiers des magasins contrôlés par une quality gate DuckDB avant PostgreSQL, Qlik Sense et Power BI" width="100%" />
 </p>
@@ -10,12 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="README.md"><img src="https://img.shields.io/badge/English-read_in_English-555555?style=for-the-badge" alt="Read in English" /></a>
-  &nbsp;
-  <a href="README.fr.md"><img src="https://img.shields.io/badge/Fran%C3%A7ais-s%C3%A9lectionn%C3%A9-1f6feb?style=for-the-badge" alt="Français (sélectionné)" /></a>
-</p>
-
-<p align="center">
+  <a href="https://github.com/cnanaj-wq/duckdb-quality-gate/actions/workflows/controle.yml"><img src="https://github.com/cnanaj-wq/duckdb-quality-gate/actions/workflows/controle.yml/badge.svg" alt="Contrôle automatique" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-1f6feb" alt="Licence MIT" /></a>
   <img src="https://img.shields.io/badge/DuckDB-2.0.1-FFF000?logo=duckdb&logoColor=black" alt="DuckDB 2.0.1" />
   <img src="https://img.shields.io/badge/donn%C3%A9es-synth%C3%A9tiques-1f6feb" alt="Données synthétiques" />

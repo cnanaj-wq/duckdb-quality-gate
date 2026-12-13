@@ -1,3 +1,5 @@
+<p align="right"><a href="README.fr.md">FR</a> | <b>EN</b></p>
+
 <p align="center">
   <img src="docs/images/02_target_architecture.png" alt="Target architecture: store files checked by a DuckDB quality gate before PostgreSQL, Qlik Sense and Power BI" width="100%" />
 </p>
@@ -10,12 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="README.md"><img src="https://img.shields.io/badge/English-selected-1f6feb?style=for-the-badge" alt="English (selected)" /></a>
-  &nbsp;
-  <a href="README.fr.md"><img src="https://img.shields.io/badge/Fran%C3%A7ais-lire_en_fran%C3%A7ais-555555?style=for-the-badge" alt="Lire en français" /></a>
-</p>
-
-<p align="center">
+  <a href="https://github.com/cnanaj-wq/duckdb-quality-gate/actions/workflows/controle.yml"><img src="https://github.com/cnanaj-wq/duckdb-quality-gate/actions/workflows/controle.yml/badge.svg" alt="CI" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-1f6feb" alt="MIT licence" /></a>
   <img src="https://img.shields.io/badge/DuckDB-2.0.1-FFF000?logo=duckdb&logoColor=black" alt="DuckDB 2.0.1" />
   <img src="https://img.shields.io/badge/data-synthetic-1f6feb" alt="Synthetic data" />
