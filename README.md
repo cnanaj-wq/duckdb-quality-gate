@@ -7,8 +7,12 @@
 <h1 align="center">DuckDB Quality Gate</h1>
 
 <p align="center">
-  <b>Stop wrong KPIs before they reach Qlik Sense and Power BI.</b><br/>
-  A DuckDB quality gate checks the daily files of 450 stores and decides Go / No Go before anything is published to PostgreSQL, for about 10 % of the run time.
+  <b>Ensuring Financial Data Reliability from Source to Dashboard.</b>
+</p>
+
+<p align="center">
+  A successful data pipeline does not guarantee reliable business KPIs.<br/>
+  DuckDB Quality Gate automatically checks the financial data of 450 stores and approves or blocks its publication before it reaches Qlik Sense and Power BI.
 </p>
 
 <p align="center">
@@ -19,12 +23,165 @@
 </p>
 
 <p align="center">
-  <a href="article/article_en.md"><b>Read the article</b></a>
+  <a href="article/article_en.md"><b>Article (EN)</b></a>
+  &nbsp;·&nbsp; <a href="article/article_fr.md"><b>Article (FR)</b></a>
+  &nbsp;·&nbsp; <a href="#key-figures-and-results">Results</a>
+  &nbsp;·&nbsp; <a href="#functional-and-technical-architecture">Architecture</a>
   &nbsp;·&nbsp; <a href="#quick-start">Quick start</a>
-  &nbsp;·&nbsp; <a href="#architecture">Architecture</a>
-  &nbsp;·&nbsp; <a href="results/">Raw results</a>
   &nbsp;·&nbsp; <a href="CHANGELOG.md">Changelog</a>
 </p>
+
+## Business context: why this project
+
+A fictional network of **450 stores**, spread across **18 countries** and using **14 currencies**, sends its sales files and closing reports every day. Head office consolidates them into the financial reporting used by management.
+
+Several incidents can distort that reporting:
+
+- a missing sales file;
+- the same file delivered twice;
+- a gap between the detailed sales and the store's closing report;
+- incomplete or incorrect financial KPIs;
+- a real drop in business mistaken for a technical anomaly, or the other way round.
+
+**A pipeline that is entirely green can still produce wrong KPIs.** In this experiment, one store's missing file moved France's revenue by −3.2 %, a file sent twice moved the US by +3.7 %, and no job failed.
+
+> Personal lab and reproducible case study, on synthetic data. This project is not a solution deployed in production at a client.
+
+## Proposed solution
+
+DuckDB Quality Gate is an automated data validation step **before publication**. Every day, after the files are loaded, four SQL checks run in DuckDB:
+
+| Check | What is verified | Blocking | SQL |
+|---|---|---|---|
+| Completeness | Sales file **and** closing report received for every active store (a store with zero sales passes) | yes | [01_missing_files.sql](sql/gate/01_missing_files.sql) |
+| Uniqueness | No duplicates on (store, ticket, line) | yes | [02_duplicates.sql](sql/gate/02_duplicates.sql) |
+| Multi-currency financial reconciliation | Revenue reconciled both ways, in each store's currency | yes | [03_revenue_reconciliation.sql](sql/gate/03_revenue_reconciliation.sql) |
+| Sales trend | Deviation from the last 4 weeks | no (alert) | [04_sales_trend.sql](sql/gate/04_sales_trend.sql) |
+
+Three decisions are possible:
+
+| Decision | Effect |
+|---|---|
+| **GO** | The validated data is published to PostgreSQL (`gold`). |
+| **NO GO** | Publication is blocked; dashboards keep the last validated data. |
+| **GO WITH ALERT** | The data is published with a business alert (for example a real sales drop). |
+
+Every run is **logged** (decision, duration of each check, sample of the anomalies). The `gold.v_data_freshness` view shows how **fresh** the published data is. Once the source is fixed, the day is **replayed** without creating duplicates.
+
+## Key figures and results
+
+<table>
+  <tr>
+    <td align="center" width="25%"><h3>450</h3>stores</td>
+    <td align="center" width="25%"><h3>18</h3>countries</td>
+    <td align="center" width="25%"><h3>14</h3>currencies</td>
+    <td align="center" width="25%"><h3>9.6 million</h3>lines tested</td>
+  </tr>
+  <tr>
+    <td align="center"><h3>4</h3>automated quality checks</td>
+    <td align="center"><h3>7</h3>automated tests</td>
+    <td align="center"><h3>+2.8 s</h3>of run time</td>
+    <td align="center"><h3>+10.2 %</h3>on the largest volume tested</td>
+  </tr>
+</table>
+
+**About three extra seconds to stop the tested blocking anomalies from being published.**
+
+On the largest volume tested (9,560,242 lines), the full pipeline goes from 27.6 s without checks to 30.4 s with checks (median of 3 runs, laptop). The checks alone take 3.3 s; the net gap of 2.8 s reflects the variation of the other steps from one run to the next.
+
+<p align="center">
+  <img src="docs/images/01_volume.png" alt="Pipeline duration with and without the quality gate, by number of lines" width="85%" />
+</p>
+
+| Lines per day | Without checks | With checks | Checks alone |
+|---|---|---|---|
+| 381,791 | 2.8 s | 3.1 s | 0.29 s (9 %) |
+| 1,911,293 | 6.1 s | 8.0 s | 0.58 s (7 %) |
+| 3,821,891 | 11.5 s | 12.7 s | 1.37 s (11 %) |
+| 9,560,242 | 27.6 s | 30.4 s | 3.28 s (11 %) |
+
+Raw results: [results/benchmark.json](results/benchmark.json) · chart data: [results/charts/](results/charts/).
+
+## Business and IT value
+
+| Business value | IT value |
+|---|---|
+| Reliable financial KPIs | Automated SQL checks |
+| Lower decision risk | Medallion architecture Bronze / Silver / Gold |
+| Reporting continuity: the last validated data stays online | Apache Airflow orchestration |
+| Visibility on data freshness | Logging and observability |
+| Anomalies identified before publication | Incident recovery and idempotent replay |
+| | Automated tests and reproducibility |
+
+## Functional and technical architecture
+
+**Existing architecture**: store files are loaded and published without any check. A green orchestrator says nothing about whether the numbers are right.
+
+<p align="center">
+  <img src="docs/images/01_existing_architecture.png" alt="Existing architecture: files loaded and published without checks" width="100%" />
+</p>
+
+**Target architecture** (diagram at the top of the page): CSV / Parquet → DuckDB Bronze / Silver → Quality Gate → PostgreSQL Gold → Qlik Sense / Power BI, all orchestrated by Apache Airflow.
+
+```mermaid
+flowchart LR
+  F["450 store files<br/>CSV + Parquet<br/>+ closing reports"] --> B["Bronze<br/>DuckDB"]
+  B --> S["Silver<br/>DuckDB"]
+  S --> G{"Quality gate<br/>4 checks"}
+  G -- GO --> P["Gold<br/>PostgreSQL"]
+  G -- NO GO --> J["Blocked<br/>journal, replay after fix"]
+  P --> D["Qlik Sense<br/>Power BI"]
+```
+
+Airflow decides when; DuckDB decides whether the data is right; PostgreSQL, the BI serving layer, holds what dashboards may read (`gold`), the run journal and the freshness view `gold.v_data_freshness`.
+
+**GO / NO GO workflow**:
+
+<p align="center">
+  <img src="docs/images/03_quality_gate_workflow.png" alt="Quality gate workflow: 4 checks, then a GO, NO GO or GO with alert decision" width="100%" />
+</p>
+
+All four diagrams are editable draw.io files: see [draw.io diagrams](#drawio-diagrams).
+
+## Incident scenarios and decision mechanisms
+
+Four days were run with and without the quality gate, plus a replay after correction:
+
+| Scenario | Without checks | With checks |
+|---|---|---|
+| Clean day, one store open with zero sales | published | **GO** (the store is published at 0) |
+| A store's files are missing | published, France −3.2 % | **NO GO**, last validated data kept |
+| A file is sent twice | published, US +3.7 % | **NO GO** (888 duplicate lines) |
+| Real sales drop (France −30 %) | published, no alert | **GO WITH ALERT** (business alert) |
+| Replay after correction, twice | — | **GO**, `gold` data identical after the second replay |
+
+Raw results: [results/experiment.json](results/experiment.json).
+
+**Incident handling and recovery**: a NO GO leaves the last validated data online; once the source is fixed, the day is replayed and published again without duplicates.
+
+<p align="center">
+  <img src="docs/images/04_incident_recovery.png" alt="Incident handling: block, fix the source, replay and publish" width="100%" />
+</p>
+
+**Real Airflow DAG screenshot**: a NO GO on 4 December (store S053 missing), then the GO replay after the files were resent.
+
+<p align="center">
+  <img src="docs/images/05_airflow_dag_runs.png" alt="Airflow UI screenshot: runs of the store_sales_quality_gate DAG" width="100%" />
+</p>
+
+## Technology stack
+
+| Component | Version tested | Role |
+|---|---|---|
+| DuckDB | 2.0.1 | Bronze and silver layers, quality gate |
+| Python | 3.12.10 (3.11 or later) | Pipeline, data generator, measurements |
+| SQL | — | Checks, transformations, freshness views |
+| Apache Airflow | 3.4.0 (Docker) | Orchestration, GO / NO GO branch, replay |
+| PostgreSQL | 17.11 (Docker) | Gold layer, run journal, BI serving layer |
+| Apache Parquet / CSV | — | Files sent by the stores |
+| Docker Desktop | — | Local PostgreSQL and Airflow |
+| pytest, ruff, GitHub Actions | — | Tests and automated checks on every push |
+| draw.io | — | Editable architecture diagrams |
 
 ## Quick start
 
@@ -39,67 +196,7 @@ python -m pytest -q
 
 Expected result: `7 passed`. The tests generate a small day of store files, then check that a clean day passes, that a store with zero sales passes, and that a missing store, a missing closing report and a duplicated file are blocked.
 
-## Choose your next step
-
-| You want to… | Go here |
-|---|---|
-| Understand the case and the results | [The article](article/article_en.md) ([French](article/article_fr.md)) |
-| Reproduce the full experiment | [Reproduce everything](#reproduce-everything) |
-| Read the checks | [sql/gate/](sql/gate/) |
-| Run it under Airflow | [With Airflow](#with-airflow) |
-| Edit the diagrams | [architecture/](architecture/) |
-| Check a figure | [results/](results/) |
-
-## Why this project
-
-An orchestrator can be all green while a dashboard shows wrong numbers: one store's file missing moved France's revenue by −3.2 %, a file sent twice moved the US by +3.7 %, and nothing crashed. This project puts a quality gate between the files and the dashboards, and measures what it costs.
-
-## What's inside
-
-| Item | Count | Where |
-|---|---|---|
-| Quality checks (3 blocking, 1 alert) | 4 | [sql/gate/](sql/gate/) |
-| SQL files (bronze, silver, gate, gold, schemas) | 12 | [sql/](sql/) |
-| Fictional stores, in 18 countries and 14 currencies | 450 | [data/reference/stores.csv](data/reference/stores.csv) |
-| Incident scenarios tested | 4 | [scripts/run_experiment.py](scripts/run_experiment.py) |
-| Automated tests | 7 | [tests/](tests/) |
-| draw.io diagrams (source, PNG, SVG) | 4 | [architecture/](architecture/), [docs/images/](docs/images/) |
-| Airflow DAG | 1 | [dags/](dags/) |
-
-## Architecture
-
-```mermaid
-flowchart LR
-  F["450 store files<br/>CSV + Parquet<br/>+ closing reports"] --> B["Bronze<br/>DuckDB"]
-  B --> S["Silver<br/>DuckDB"]
-  S --> G{"Quality gate<br/>4 checks"}
-  G -- GO --> P["Gold<br/>PostgreSQL"]
-  G -- NO GO --> J["Blocked<br/>journal, replay after fix"]
-  P --> D["Qlik Sense<br/>Power BI"]
-```
-
-| Check | Blocking | SQL |
-|---|---|---|
-| Files received: sales file **and** closing report for every active store (a store with zero sales passes) | yes | [01_missing_files.sql](sql/gate/01_missing_files.sql) |
-| Duplicates on (store, ticket, line) | yes | [02_duplicates.sql](sql/gate/02_duplicates.sql) |
-| Revenue reconciliation, both ways, in each store's currency | yes | [03_revenue_reconciliation.sql](sql/gate/03_revenue_reconciliation.sql) |
-| Sales trend vs the last 4 weeks | no (alert) | [04_sales_trend.sql](sql/gate/04_sales_trend.sql) |
-
-Airflow decides when; DuckDB decides whether the data is right; PostgreSQL holds what dashboards may read (`gold`), the run journal and the freshness view `gold.v_data_freshness`.
-
-## Results
-
-| Scenario | Without gate | With gate |
-|---|---|---|
-| Clean day, one store open with zero sales | published | **GO** (the store is published at 0) |
-| A store's files are missing | published, France revenue −3.2 % | **NO GO**, last certified version kept |
-| A file is sent twice | published, US revenue +3.7 % | **NO GO** (888 duplicate lines) |
-| Real sales drop (France −30 %) | published, no alert | **GO + business alert** |
-| Replay after correction, twice | — | **GO**, gold identical after the second replay |
-
-Cost of the gate: 0.29 s for 381,791 lines, 3.3 s for 9.6 million lines, 7–11 % of the run (median of 3 runs, laptop). Raw results: [results/](results/), chart data: [results/charts/](results/charts/). To rebuild them, see below.
-
-## Reproduce everything
+## Reproducing the experiments
 
 Requirements: Python 3.11+, Docker Desktop. About 1 GB of disk for the generated files (3 GB more for the benchmark).
 
@@ -138,7 +235,40 @@ docker compose exec airflow airflow tasks clear store_sales_quality_gate -s 2026
 
 `airflow standalone` prints the admin password in the container logs (`docker compose logs airflow`).
 
-## Repository map
+### DuckDB vs PostgreSQL, under these conditions
+
+The three blocking checks were run on both engines, on the same silver data loaded into PostgreSQL 17 with `COPY`. PostgreSQL kept its default settings, untuned: the result holds for these checks, this data and this machine, not as a general ranking.
+
+<p align="center">
+  <img src="docs/images/02_duckdb_vs_pg.png" alt="Duration of the 3 blocking checks: DuckDB, default PostgreSQL and indexed PostgreSQL" width="85%" />
+</p>
+
+Raw results: [results/compare_postgres.json](results/compare_postgres.json).
+
+### Measurement conditions
+
+| Figure | What is timed | Runs |
+|---|---|---|
+| Cost of the gate | The full pipeline in a new Python process: bronze, silver, 4 checks (the trend check reads history from PostgreSQL), gold | Median of 3; with and without the gate alternating |
+| DuckDB vs PostgreSQL | The 3 blocking checks alone, on data already loaded, in an open connection | Median of 3 per engine |
+| Scenarios, journal, Airflow | One run per day, to test the decisions, not the speed | 1 |
+
+Machine: Intel Core i7-13700H (20 logical cores), 64 GB RAM, Windows 11. DuckDB and PostgreSQL with their default settings; PostgreSQL and Airflow in Docker (WSL 2).
+
+## Repository map and documentation
+
+### Choose your next step
+
+| You want to… | Go here |
+|---|---|
+| Understand the case and the results | [The article](article/article_en.md) ([French](article/article_fr.md)) |
+| Reproduce the full experiment | [Reproducing the experiments](#reproducing-the-experiments) |
+| Read the checks | [sql/gate/](sql/gate/) |
+| Run it under Airflow | [With Airflow](#with-airflow) |
+| Edit the diagrams | [architecture/](architecture/) |
+| Check a figure | [results/](results/) |
+
+### Repository map
 
 ```text
 architecture/         4 draw.io sources (.drawio) + build and export scripts + logos
@@ -153,30 +283,49 @@ results/              raw measured results (JSON), chart data (CSV) and logs
 article/              the article, English and French
 ```
 
-## Diagrams
+| Item | Count | Where |
+|---|---|---|
+| Quality checks (3 blocking, 1 alert) | 4 | [sql/gate/](sql/gate/) |
+| SQL files (bronze, silver, gate, gold, schemas) | 12 | [sql/](sql/) |
+| Fictional stores, in 18 countries and 14 currencies | 450 | [data/reference/stores.csv](data/reference/stores.csv) |
+| Incident scenarios tested | 4 | [scripts/run_experiment.py](scripts/run_experiment.py) |
+| Automated tests | 7 | [tests/](tests/) |
+| draw.io diagrams (source, PNG, SVG) | 4 | [architecture/](architecture/), [docs/images/](docs/images/) |
+| Airflow DAG | 1 | [dags/](dags/) |
 
-Editable in [app.diagrams.net](https://app.diagrams.net): open any `architecture/*.drawio`. They are generated by `architecture/build_diagrams.py` and exported to `docs/images/` by `architecture/export_diagrams.py` (draw.io Desktop). Logos: [Simple Icons](https://simpleicons.org) (CC0) for DuckDB, PostgreSQL, Apache Airflow, Apache Parquet and Qlik; the Power BI icon ships with draw.io. Trademarks belong to their owners.
+### draw.io diagrams
 
-## Limitations
+Editable in [app.diagrams.net](https://app.diagrams.net): open any `architecture/*.drawio` file.
 
+| Diagram | Editable source | Export |
+|---|---|---|
+| Existing architecture | [01_existing_architecture.drawio](architecture/01_existing_architecture.drawio) | [PNG](docs/images/01_existing_architecture.png) · [SVG](docs/images/01_existing_architecture.svg) |
+| Target architecture | [02_target_architecture.drawio](architecture/02_target_architecture.drawio) | [PNG](docs/images/02_target_architecture.png) · [SVG](docs/images/02_target_architecture.svg) |
+| GO / NO GO workflow | [03_quality_gate_workflow.drawio](architecture/03_quality_gate_workflow.drawio) | [PNG](docs/images/03_quality_gate_workflow.png) · [SVG](docs/images/03_quality_gate_workflow.svg) |
+| Incident and recovery | [04_incident_recovery.drawio](architecture/04_incident_recovery.drawio) | [PNG](docs/images/04_incident_recovery.png) · [SVG](docs/images/04_incident_recovery.svg) |
+
+They are generated by `architecture/build_diagrams.py` and exported to `docs/images/` by `architecture/export_diagrams.py` (draw.io Desktop). Logos: [Simple Icons](https://simpleicons.org) (CC0) for DuckDB, PostgreSQL, Apache Airflow, Apache Parquet and Qlik; the Power BI icon ships with draw.io. Trademarks belong to their owners.
+
+## Limitations of the experiment
+
+- Personal lab: stores, sales and incidents are fictional (deterministic generator); measurements are real and depend on the machine.
+- Qlik Sense and Power BI read the `gold` schema; their connection is not part of the measurements.
 - One DuckDB writer at a time: the DAG runs with `max_active_runs=1`.
-- Stores, sales and incidents are fictional (deterministic generator); measurements are real and depend on the machine.
-- Qlik Sense and Power BI read the `gold` schema; their connection was not part of the measurements.
 - Snowflake was not benchmarked; PostgreSQL was compared with default settings, not tuned.
+- The anomalies blocked are those of the tested scenarios; other anomalies would need other checks.
 - Lab settings only: passwords in a local `.env`, ports bound to `127.0.0.1`.
 
-## What's new
+## Changelog, security and licence
 
 - **2026-12-13 · v1.0.0**: first version — pipeline, 4 checks, Airflow DAG, tests, diagrams, measured results, article EN + FR.
 
-Full history: [CHANGELOG.md](CHANGELOG.md).
-
-## Contributing, security, licence
-
-[Contributing](CONTRIBUTING.md) · [Report a security issue](SECURITY.md) · Code under the [MIT](LICENSE) licence.
+Full history: [CHANGELOG.md](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Report a security issue](SECURITY.md) · Code under the [MIT](LICENSE) licence.
 
 ## Author
 
-**Cédric NANA** · Senior BI & Data Consultant | Applied AI Engineering · [GitHub](https://github.com/cnanaj-wq)
+**Cédric NANA**<br/>
+Senior BI & Data Consultant | Applied AI Engineering<br/>
+Data & AI Solutions Engineering<br/>
+*From business need to technical solution.*
 
-Personal lab, synthetic data, measurements taken on a laptop.
+[GitHub](https://github.com/cnanaj-wq) · [Data Notes](https://cnanaj-wq.github.io/data-notes/)
