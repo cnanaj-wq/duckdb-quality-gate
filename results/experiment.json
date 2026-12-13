@@ -1,0 +1,2694 @@
+{
+  "scenarios": [
+    {
+      "date": "2026-11-30",
+      "label": "Clean day (S121 open, zero sales)",
+      "runs": {
+        "with_gate": {
+          "run_id": "20261130-9b0e06cb",
+          "business_date": "2026-11-30",
+          "mode": "gate",
+          "decision": "GO",
+          "bronze_rows": 381791,
+          "silver_rows": 381791,
+          "rejected_rows": 0,
+          "gold_rows": 450,
+          "timings_s": {
+            "bronze": 3.771,
+            "silver": 0.718,
+            "gate": 0.196,
+            "gold": 0.167,
+            "total": 5.332
+          },
+          "peak_memory_mb": 259.9,
+          "checks": [
+            {
+              "name": "missing_files",
+              "blocking": true,
+              "issues": 0,
+              "status": "PASS",
+              "sample": [],
+              "seconds": 0.02
+            },
+            {
+              "name": "duplicates",
+              "blocking": true,
+              "issues": 0,
+              "status": "PASS",
+              "sample": [],
+              "seconds": 0.076
+            },
+            {
+              "name": "revenue_reconciliation",
+              "blocking": true,
+              "issues": 0,
+              "status": "PASS",
+              "sample": [],
+              "seconds": 0.036
+            },
+            {
+              "name": "sales_trend",
+              "blocking": false,
+              "issues": 0,
+              "status": "PASS",
+              "sample": [],
+              "seconds": 0.061
+            }
+          ]
+        },
+        "without_gate": {
+          "run_id": "20261130-17b44d76",
+          "business_date": "2026-11-30",
+          "mode": "no_gate",
+          "decision": "PUBLISHED_UNCHECKED",
+          "bronze_rows": 381791,
+          "silver_rows": 381791,
+          "rejected_rows": 0,
+          "gold_rows": 450,
+          "timings_s": {
+            "bronze": 1.876,
+            "silver": 0.58,
+            "gold": 0.346,
+            "total": 3.086
+          },
+          "peak_memory_mb": 258.6,
+          "checks": []
+        }
+      }
+    },
+    {
+      "date": "2026-12-01",
+      "label": "Missing file (S053, Lyon)",
+      "runs": {
+        "with_gate": {
+          "run_id": "20261201-f7493f79",
+          "business_date": "2026-12-01",
+          "mode": "gate",
+          "decision": "NO_GO",
+          "bronze_rows": 404136,
+          "silver_rows": 404136,
+          "rejected_rows": 0,
+          "gold_rows": 0,
+          "timings_s": {
+            "bronze": 5.4,
+            "silver": 0.806,
+            "gate": 0.264,
+            "total": 7.343
+          },
+          "peak_memory_mb": 269.8,
+          "checks": [
+            {
+              "name": "missing_files",
+              "blocking": true,
+              "issues": 1,
+              "status": "FAIL",
+              "sample": [
+                {
+                  "store_id": "S053",
+                  "store_name": "Champion Gear",
+                  "city": "Lyon",
+                  "country": "France",
+                  "sales_file_missing": "True",
+                  "closing_report_missing": "True"
+                }
+              ],
+              "seconds": 0.023
+            },
+            {
+              "name": "duplicates",
+              "blocking": true,
+              "issues": 0,
+              "status": "PASS",
+              "sample": [],
+              "seconds": 0.079
+            },
+            {
+              "name": "revenue_reconciliation",
+              "blocking": true,
+              "issues": 0,
+              "status": "PASS",
+              "sample": [],
+              "seconds": 0.042
+            },
+            {
+              "name": "sales_trend",
+              "blocking": false,
+              "issues": 0,
+              "status": "PASS",
+              "sample": [],
+              "seconds": 0.115
+            }
+          ]
+        },
+        "without_gate": {
+          "run_id": "20261201-4ffad1e9",
+          "business_date": "2026-12-01",
+          "mode": "no_gate",
+          "decision": "PUBLISHED_UNCHECKED",
+          "bronze_rows": 404136,
+          "silver_rows": 404136,
+          "rejected_rows": 0,
+          "gold_rows": 449,
+          "timings_s": {
+            "bronze": 3.186,
+            "silver": 0.776,
+            "gold": 0.199,
+            "total": 4.522
+          },
+          "peak_memory_mb": 270.2,
+          "checks": []
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "label": "Duplicate file (S414, Los Angeles)",
+      "runs": {
+        "with_gate": {
+          "run_id": "20261202-7d8c7564",
+          "business_date": "2026-12-02",
+          "mode": "gate",
+          "decision": "NO_GO",
+          "bronze_rows": 428139,
+          "silver_rows": 428139,
+          "rejected_rows": 0,
+          "gold_rows": 0,
+          "timings_s": {
+            "bronze": 6.378,
+            "silver": 0.976,
+            "gate": 0.751,
+            "total": 8.527
+          },
+          "peak_memory_mb": 269.0,
+          "checks": [
+            {
+              "name": "missing_files",
+              "blocking": true,
+              "issues": 0,
+              "status": "PASS",
+              "sample": [],
+              "seconds": 0.028
+            },
+            {
+              "name": "duplicates",
+              "blocking": true,
+              "issues": 888,
+              "status": "FAIL",
+              "sample": [
+                {
+                  "store_id": "S414",
+                  "transaction_id": "S414-20261202-00000",
+                  "line_no": "3",
+                  "copies": "2",
+                  "files": "['C:/DuckDB/duckdb-quality-gate/data/landing/business_date=2026-12-02/sales/S414.parquet', 'C:/DuckDB/duckdb-quality-gate/data/landing/business_date=2026-12-02/sales/S414_resend.parquet']"
+                },
+                {
+                  "store_id": "S414",
+                  "transaction_id": "S414-20261202-00082",
+                  "line_no": "1",
+                  "copies": "2",
+                  "files": "['C:/DuckDB/duckdb-quality-gate/data/landing/business_date=2026-12-02/sales/S414_resend.parquet', 'C:/DuckDB/duckdb-quality-gate/data/landing/business_date=2026-12-02/sales/S414.parquet']"
+                },
+                {
+                  "store_id": "S414",
+                  "transaction_id": "S414-20261202-00151",
+                  "line_no": "2",
+                  "copies": "2",
+                  "files": "['C:/DuckDB/duckdb-quality-gate/data/landing/business_date=2026-12-02/sales/S414_resend.parquet', 'C:/DuckDB/duckdb-quality-gate/data/landing/business_date=2026-12-02/sales/S414.parquet']"
+                },
+                {
+                  "store_id": "S414",
+                  "transaction_id": "S414-20261202-00111",
+                  "line_no": "4",
+                  "copies": "2",
+                  "files": "['C:/DuckDB/duckdb-quality-gate/data/landing/business_date=2026-12-02/sales/S414.parquet', 'C:/DuckDB/duckdb-quality-gate/data/landing/business_date=2026-12-02/sales/S414_resend.parquet']"
+                },
+                {
+                  "store_id": "S414",
+                  "transaction_id": "S414-20261202-00210",
+                  "line_no": "3",
+                  "copies": "2",
+                  "files": "['C:/DuckDB/duckdb-quality-gate/data/landing/business_date=2026-12-02/sales/S414.parquet', 'C:/DuckDB/duckdb-quality-gate/data/landing/business_date=2026-12-02/sales/S414_resend.parquet']"
+                }
+              ],
+              "seconds": 0.269
+            },
+            {
+              "name": "revenue_reconciliation",
+              "blocking": true,
+              "issues": 1,
+              "status": "FAIL",
+              "sample": [
+                {
+                  "store_id": "S414",
+                  "currency": "USD",
+                  "declared_revenue": "211759.00",
+                  "loaded_revenue": "423518.00",
+                  "declared_rows": "888",
+                  "loaded_rows": "1776",
+                  "issue": "loaded data differs from closing report"
+                }
+              ],
+              "seconds": 0.06
+            },
+            {
+              "name": "sales_trend",
+              "blocking": false,
+              "issues": 0,
+              "status": "PASS",
+              "sample": [],
+              "seconds": 0.391
+            }
+          ]
+        },
+        "without_gate": {
+          "run_id": "20261202-b186b21c",
+          "business_date": "2026-12-02",
+          "mode": "no_gate",
+          "decision": "PUBLISHED_UNCHECKED",
+          "bronze_rows": 428139,
+          "silver_rows": 428139,
+          "rejected_rows": 0,
+          "gold_rows": 450,
+          "timings_s": {
+            "bronze": 3.748,
+            "silver": 1.016,
+            "gold": 0.241,
+            "total": 5.368
+          },
+          "peak_memory_mb": 279.5,
+          "checks": []
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "label": "Real sales drop (France -30 %)",
+      "runs": {
+        "with_gate": {
+          "run_id": "20261203-46733069",
+          "business_date": "2026-12-03",
+          "mode": "gate",
+          "decision": "GO_WITH_ALERT",
+          "bronze_rows": 441708,
+          "silver_rows": 441708,
+          "rejected_rows": 0,
+          "gold_rows": 450,
+          "timings_s": {
+            "bronze": 5.014,
+            "silver": 0.732,
+            "gate": 0.36,
+            "gold": 0.189,
+            "total": 6.596
+          },
+          "peak_memory_mb": 282.2,
+          "checks": [
+            {
+              "name": "missing_files",
+              "blocking": true,
+              "issues": 0,
+              "status": "PASS",
+              "sample": [],
+              "seconds": 0.027
+            },
+            {
+              "name": "duplicates",
+              "blocking": true,
+              "issues": 0,
+              "status": "PASS",
+              "sample": [],
+              "seconds": 0.213
+            },
+            {
+              "name": "revenue_reconciliation",
+              "blocking": true,
+              "issues": 0,
+              "status": "PASS",
+              "sample": [],
+              "seconds": 0.033
+            },
+            {
+              "name": "sales_trend",
+              "blocking": false,
+              "issues": 1,
+              "status": "WARN",
+              "sample": [
+                {
+                  "country": "France",
+                  "currency": "EUR",
+                  "revenue_today": "4036976.56",
+                  "revenue_baseline": "5846000.16",
+                  "change_pct": "-30.9"
+                }
+              ],
+              "seconds": 0.083
+            }
+          ]
+        },
+        "without_gate": {
+          "run_id": "20261203-e5208d64",
+          "business_date": "2026-12-03",
+          "mode": "no_gate",
+          "decision": "PUBLISHED_UNCHECKED",
+          "bronze_rows": 441708,
+          "silver_rows": 441708,
+          "rejected_rows": 0,
+          "gold_rows": 450,
+          "timings_s": {
+            "bronze": 2.704,
+            "silver": 0.739,
+            "gold": 0.183,
+            "total": 3.968
+          },
+          "peak_memory_mb": 282.0,
+          "checks": []
+        }
+      }
+    }
+  ],
+  "replay": [
+    {
+      "run_id": "20261201-71a87874",
+      "business_date": "2026-12-01",
+      "mode": "gate",
+      "decision": "GO",
+      "bronze_rows": 404886,
+      "silver_rows": 404886,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 2.467,
+        "silver": 0.812,
+        "gate": 0.148,
+        "gold": 0.157,
+        "total": 3.91
+      },
+      "peak_memory_mb": 270.3,
+      "checks": [
+        {
+          "name": "missing_files",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.015
+        },
+        {
+          "name": "duplicates",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.055
+        },
+        {
+          "name": "revenue_reconciliation",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.025
+        },
+        {
+          "name": "sales_trend",
+          "blocking": false,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.051
+        }
+      ]
+    },
+    {
+      "run_id": "20261202-1a95139d",
+      "business_date": "2026-12-02",
+      "mode": "gate",
+      "decision": "GO",
+      "bronze_rows": 427251,
+      "silver_rows": 427251,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 3.418,
+        "silver": 0.854,
+        "gate": 0.616,
+        "gold": 0.164,
+        "total": 5.342
+      },
+      "peak_memory_mb": 272.4,
+      "checks": [
+        {
+          "name": "missing_files",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.087
+        },
+        {
+          "name": "duplicates",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.329
+        },
+        {
+          "name": "revenue_reconciliation",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.081
+        },
+        {
+          "name": "sales_trend",
+          "blocking": false,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.112
+        }
+      ]
+    }
+  ],
+  "history_with_gate": [
+    {
+      "run_id": "20261102-5276254d",
+      "business_date": "2026-11-02",
+      "mode": "gate",
+      "decision": "GO",
+      "bronze_rows": 382019,
+      "silver_rows": 382019,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 7.393,
+        "silver": 1.822,
+        "gate": 0.314,
+        "gold": 0.362,
+        "total": 10.297
+      },
+      "peak_memory_mb": 259.6,
+      "checks": [
+        {
+          "name": "missing_files",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.019
+        },
+        {
+          "name": "duplicates",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.124
+        },
+        {
+          "name": "revenue_reconciliation",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.033
+        },
+        {
+          "name": "sales_trend",
+          "blocking": false,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.135
+        }
+      ]
+    },
+    {
+      "run_id": "20261103-b25d93ef",
+      "business_date": "2026-11-03",
+      "mode": "gate",
+      "decision": "GO",
+      "bronze_rows": 404524,
+      "silver_rows": 404524,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 2.544,
+        "silver": 0.523,
+        "gate": 0.212,
+        "gold": 0.144,
+        "total": 3.824
+      },
+      "peak_memory_mb": 309.3,
+      "checks": [
+        {
+          "name": "missing_files",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.017
+        },
+        {
+          "name": "duplicates",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.12
+        },
+        {
+          "name": "revenue_reconciliation",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.026
+        },
+        {
+          "name": "sales_trend",
+          "blocking": false,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.047
+        }
+      ]
+    },
+    {
+      "run_id": "20261104-cae74079",
+      "business_date": "2026-11-04",
+      "mode": "gate",
+      "decision": "GO",
+      "bronze_rows": 427113,
+      "silver_rows": 427113,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 1.84,
+        "silver": 0.5,
+        "gate": 0.229,
+        "gold": 0.186,
+        "total": 2.974
+      },
+      "peak_memory_mb": 319.4,
+      "checks": [
+        {
+          "name": "missing_files",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.017
+        },
+        {
+          "name": "duplicates",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.132
+        },
+        {
+          "name": "revenue_reconciliation",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.023
+        },
+        {
+          "name": "sales_trend",
+          "blocking": false,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.055
+        }
+      ]
+    },
+    {
+      "run_id": "20261105-62934677",
+      "business_date": "2026-11-05",
+      "mode": "gate",
+      "decision": "GO",
+      "bronze_rows": 449002,
+      "silver_rows": 449002,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 1.968,
+        "silver": 0.481,
+        "gate": 0.219,
+        "gold": 0.148,
+        "total": 3.151
+      },
+      "peak_memory_mb": 319.4,
+      "checks": [
+        {
+          "name": "missing_files",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.014
+        },
+        {
+          "name": "duplicates",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.11
+        },
+        {
+          "name": "revenue_reconciliation",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.023
+        },
+        {
+          "name": "sales_trend",
+          "blocking": false,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.07
+        }
+      ]
+    },
+    {
+      "run_id": "20261106-be070bf4",
+      "business_date": "2026-11-06",
+      "mode": "gate",
+      "decision": "GO",
+      "bronze_rows": 495014,
+      "silver_rows": 495014,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 2.19,
+        "silver": 0.388,
+        "gate": 0.17,
+        "gold": 0.13,
+        "total": 3.137
+      },
+      "peak_memory_mb": 361.3,
+      "checks": [
+        {
+          "name": "missing_files",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.016
+        },
+        {
+          "name": "duplicates",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.07
+        },
+        {
+          "name": "revenue_reconciliation",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.026
+        },
+        {
+          "name": "sales_trend",
+          "blocking": false,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.057
+        }
+      ]
+    },
+    {
+      "run_id": "20261107-36df8daf",
+      "business_date": "2026-11-07",
+      "mode": "gate",
+      "decision": "GO",
+      "bronze_rows": 607744,
+      "silver_rows": 607744,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 2.389,
+        "silver": 0.61,
+        "gate": 0.318,
+        "gold": 0.162,
+        "total": 3.657
+      },
+      "peak_memory_mb": 411.4,
+      "checks": [
+        {
+          "name": "missing_files",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.027
+        },
+        {
+          "name": "duplicates",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.174
+        },
+        {
+          "name": "revenue_reconciliation",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.046
+        },
+        {
+          "name": "sales_trend",
+          "blocking": false,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.069
+        }
+      ]
+    },
+    {
+      "run_id": "20261108-ea77a0e2",
+      "business_date": "2026-11-08",
+      "mode": "gate",
+      "decision": "GO",
+      "bronze_rows": 382683,
+      "silver_rows": 382683,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 2.316,
+        "silver": 0.474,
+        "gate": 0.409,
+        "gold": 0.172,
+        "total": 3.634
+      },
+      "peak_memory_mb": 411.4,
+      "checks": [
+        {
+          "name": "missing_files",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.043
+        },
+        {
+          "name": "duplicates",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.179
+        },
+        {
+          "name": "revenue_reconciliation",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.072
+        },
+        {
+          "name": "sales_trend",
+          "blocking": false,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.112
+        }
+      ]
+    },
+    {
+      "run_id": "20261109-9f15e7d7",
+      "business_date": "2026-11-09",
+      "mode": "gate",
+      "decision": "GO",
+      "bronze_rows": 382371,
+      "silver_rows": 382371,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 2.031,
+        "silver": 0.415,
+        "gate": 0.444,
+        "gold": 0.104,
+        "total": 3.304
+      },
+      "peak_memory_mb": 411.4,
+      "checks": [
+        {
+          "name": "missing_files",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.039
+        },
+        {
+          "name": "duplicates",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.206
+        },
+        {
+          "name": "revenue_reconciliation",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.083
+        },
+        {
+          "name": "sales_trend",
+          "blocking": false,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.113
+        }
+      ]
+    },
+    {
+      "run_id": "20261110-2d8af2a0",
+      "business_date": "2026-11-10",
+      "mode": "gate",
+      "decision": "GO",
+      "bronze_rows": 405372,
+      "silver_rows": 405372,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 1.672,
+        "silver": 0.491,
+        "gate": 0.236,
+        "gold": 0.205,
+        "total": 2.846
+      },
+      "peak_memory_mb": 411.4,
+      "checks": [
+        {
+          "name": "missing_files",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.013
+        },
+        {
+          "name": "duplicates",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.091
+        },
+        {
+          "name": "revenue_reconciliation",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.042
+        },
+        {
+          "name": "sales_trend",
+          "blocking": false,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.088
+        }
+      ]
+    },
+    {
+      "run_id": "20261111-7fae0791",
+      "business_date": "2026-11-11",
+      "mode": "gate",
+      "decision": "GO",
+      "bronze_rows": 426865,
+      "silver_rows": 426865,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 2.113,
+        "silver": 0.685,
+        "gate": 0.347,
+        "gold": 0.147,
+        "total": 3.56
+      },
+      "peak_memory_mb": 411.4,
+      "checks": [
+        {
+          "name": "missing_files",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.035
+        },
+        {
+          "name": "duplicates",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.165
+        },
+        {
+          "name": "revenue_reconciliation",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.05
+        },
+        {
+          "name": "sales_trend",
+          "blocking": false,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.094
+        }
+      ]
+    },
+    {
+      "run_id": "20261112-50f6cadf",
+      "business_date": "2026-11-12",
+      "mode": "gate",
+      "decision": "GO",
+      "bronze_rows": 449673,
+      "silver_rows": 449673,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 2.293,
+        "silver": 0.485,
+        "gate": 0.588,
+        "gold": 0.244,
+        "total": 3.868
+      },
+      "peak_memory_mb": 411.4,
+      "checks": [
+        {
+          "name": "missing_files",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.027
+        },
+        {
+          "name": "duplicates",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.345
+        },
+        {
+          "name": "revenue_reconciliation",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.045
+        },
+        {
+          "name": "sales_trend",
+          "blocking": false,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.168
+        }
+      ]
+    },
+    {
+      "run_id": "20261113-3f504c7b",
+      "business_date": "2026-11-13",
+      "mode": "gate",
+      "decision": "GO",
+      "bronze_rows": 493630,
+      "silver_rows": 493630,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 2.518,
+        "silver": 0.667,
+        "gate": 0.613,
+        "gold": 0.289,
+        "total": 4.432
+      },
+      "peak_memory_mb": 411.4,
+      "checks": [
+        {
+          "name": "missing_files",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.064
+        },
+        {
+          "name": "duplicates",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.35
+        },
+        {
+          "name": "revenue_reconciliation",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.054
+        },
+        {
+          "name": "sales_trend",
+          "blocking": false,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.141
+        }
+      ]
+    },
+    {
+      "run_id": "20261114-fb1252a2",
+      "business_date": "2026-11-14",
+      "mode": "gate",
+      "decision": "GO",
+      "bronze_rows": 608093,
+      "silver_rows": 608093,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 2.037,
+        "silver": 0.445,
+        "gate": 0.164,
+        "gold": 0.138,
+        "total": 3.028
+      },
+      "peak_memory_mb": 411.4,
+      "checks": [
+        {
+          "name": "missing_files",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.012
+        },
+        {
+          "name": "duplicates",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.061
+        },
+        {
+          "name": "revenue_reconciliation",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.02
+        },
+        {
+          "name": "sales_trend",
+          "blocking": false,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.069
+        }
+      ]
+    },
+    {
+      "run_id": "20261115-aac6c5a2",
+      "business_date": "2026-11-15",
+      "mode": "gate",
+      "decision": "GO",
+      "bronze_rows": 381572,
+      "silver_rows": 381572,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 1.706,
+        "silver": 0.466,
+        "gate": 0.443,
+        "gold": 0.375,
+        "total": 3.199
+      },
+      "peak_memory_mb": 411.4,
+      "checks": [
+        {
+          "name": "missing_files",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.021
+        },
+        {
+          "name": "duplicates",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.311
+        },
+        {
+          "name": "revenue_reconciliation",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.036
+        },
+        {
+          "name": "sales_trend",
+          "blocking": false,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.073
+        }
+      ]
+    },
+    {
+      "run_id": "20261116-5038011a",
+      "business_date": "2026-11-16",
+      "mode": "gate",
+      "decision": "GO",
+      "bronze_rows": 381949,
+      "silver_rows": 381949,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 2.043,
+        "silver": 0.479,
+        "gate": 0.369,
+        "gold": 0.157,
+        "total": 3.288
+      },
+      "peak_memory_mb": 411.4,
+      "checks": [
+        {
+          "name": "missing_files",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.052
+        },
+        {
+          "name": "duplicates",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.169
+        },
+        {
+          "name": "revenue_reconciliation",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.067
+        },
+        {
+          "name": "sales_trend",
+          "blocking": false,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.078
+        }
+      ]
+    },
+    {
+      "run_id": "20261117-e5e14bd1",
+      "business_date": "2026-11-17",
+      "mode": "gate",
+      "decision": "GO",
+      "bronze_rows": 404459,
+      "silver_rows": 404459,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 2.137,
+        "silver": 0.407,
+        "gate": 0.271,
+        "gold": 0.127,
+        "total": 3.269
+      },
+      "peak_memory_mb": 411.4,
+      "checks": [
+        {
+          "name": "missing_files",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.016
+        },
+        {
+          "name": "duplicates",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.167
+        },
+        {
+          "name": "revenue_reconciliation",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.029
+        },
+        {
+          "name": "sales_trend",
+          "blocking": false,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.056
+        }
+      ]
+    },
+    {
+      "run_id": "20261118-afb85cab",
+      "business_date": "2026-11-18",
+      "mode": "gate",
+      "decision": "GO",
+      "bronze_rows": 426790,
+      "silver_rows": 426790,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 1.805,
+        "silver": 0.412,
+        "gate": 0.368,
+        "gold": 0.132,
+        "total": 2.971
+      },
+      "peak_memory_mb": 411.4,
+      "checks": [
+        {
+          "name": "missing_files",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.013
+        },
+        {
+          "name": "duplicates",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.262
+        },
+        {
+          "name": "revenue_reconciliation",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.036
+        },
+        {
+          "name": "sales_trend",
+          "blocking": false,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.055
+        }
+      ]
+    },
+    {
+      "run_id": "20261119-89fb6eef",
+      "business_date": "2026-11-19",
+      "mode": "gate",
+      "decision": "GO",
+      "bronze_rows": 450024,
+      "silver_rows": 450024,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 1.745,
+        "silver": 0.623,
+        "gate": 0.261,
+        "gold": 0.165,
+        "total": 3.007
+      },
+      "peak_memory_mb": 411.4,
+      "checks": [
+        {
+          "name": "missing_files",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.016
+        },
+        {
+          "name": "duplicates",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.159
+        },
+        {
+          "name": "revenue_reconciliation",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.031
+        },
+        {
+          "name": "sales_trend",
+          "blocking": false,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.053
+        }
+      ]
+    },
+    {
+      "run_id": "20261120-0d7e810f",
+      "business_date": "2026-11-20",
+      "mode": "gate",
+      "decision": "GO",
+      "bronze_rows": 495227,
+      "silver_rows": 495227,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 2.173,
+        "silver": 0.412,
+        "gate": 0.291,
+        "gold": 0.246,
+        "total": 3.442
+      },
+      "peak_memory_mb": 411.4,
+      "checks": [
+        {
+          "name": "missing_files",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.016
+        },
+        {
+          "name": "duplicates",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.17
+        },
+        {
+          "name": "revenue_reconciliation",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.042
+        },
+        {
+          "name": "sales_trend",
+          "blocking": false,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.06
+        }
+      ]
+    },
+    {
+      "run_id": "20261121-f54bc262",
+      "business_date": "2026-11-21",
+      "mode": "gate",
+      "decision": "GO",
+      "bronze_rows": 608139,
+      "silver_rows": 608139,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 2.134,
+        "silver": 0.424,
+        "gate": 0.227,
+        "gold": 0.122,
+        "total": 3.099
+      },
+      "peak_memory_mb": 415.2,
+      "checks": [
+        {
+          "name": "missing_files",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.013
+        },
+        {
+          "name": "duplicates",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.114
+        },
+        {
+          "name": "revenue_reconciliation",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.021
+        },
+        {
+          "name": "sales_trend",
+          "blocking": false,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.077
+        }
+      ]
+    },
+    {
+      "run_id": "20261122-2d9313bd",
+      "business_date": "2026-11-22",
+      "mode": "gate",
+      "decision": "GO",
+      "bronze_rows": 382663,
+      "silver_rows": 382663,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 1.881,
+        "silver": 0.446,
+        "gate": 0.299,
+        "gold": 0.123,
+        "total": 3.021
+      },
+      "peak_memory_mb": 415.2,
+      "checks": [
+        {
+          "name": "missing_files",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.033
+        },
+        {
+          "name": "duplicates",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.188
+        },
+        {
+          "name": "revenue_reconciliation",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.021
+        },
+        {
+          "name": "sales_trend",
+          "blocking": false,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.053
+        }
+      ]
+    },
+    {
+      "run_id": "20261123-da672610",
+      "business_date": "2026-11-23",
+      "mode": "gate",
+      "decision": "GO",
+      "bronze_rows": 382693,
+      "silver_rows": 382693,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 1.64,
+        "silver": 0.489,
+        "gate": 0.625,
+        "gold": 0.218,
+        "total": 3.21
+      },
+      "peak_memory_mb": 415.2,
+      "checks": [
+        {
+          "name": "missing_files",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.048
+        },
+        {
+          "name": "duplicates",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.387
+        },
+        {
+          "name": "revenue_reconciliation",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.052
+        },
+        {
+          "name": "sales_trend",
+          "blocking": false,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.133
+        }
+      ]
+    },
+    {
+      "run_id": "20261124-bc3f3aa8",
+      "business_date": "2026-11-24",
+      "mode": "gate",
+      "decision": "GO",
+      "bronze_rows": 404543,
+      "silver_rows": 404543,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 1.74,
+        "silver": 0.576,
+        "gate": 0.243,
+        "gold": 0.202,
+        "total": 2.964
+      },
+      "peak_memory_mb": 415.2,
+      "checks": [
+        {
+          "name": "missing_files",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.03
+        },
+        {
+          "name": "duplicates",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.085
+        },
+        {
+          "name": "revenue_reconciliation",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.035
+        },
+        {
+          "name": "sales_trend",
+          "blocking": false,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.09
+        }
+      ]
+    },
+    {
+      "run_id": "20261125-8ecb2828",
+      "business_date": "2026-11-25",
+      "mode": "gate",
+      "decision": "GO",
+      "bronze_rows": 427832,
+      "silver_rows": 427832,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 2.196,
+        "silver": 0.512,
+        "gate": 0.225,
+        "gold": 0.231,
+        "total": 3.417
+      },
+      "peak_memory_mb": 415.2,
+      "checks": [
+        {
+          "name": "missing_files",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.021
+        },
+        {
+          "name": "duplicates",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.116
+        },
+        {
+          "name": "revenue_reconciliation",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.031
+        },
+        {
+          "name": "sales_trend",
+          "blocking": false,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.055
+        }
+      ]
+    },
+    {
+      "run_id": "20261126-a46c5354",
+      "business_date": "2026-11-26",
+      "mode": "gate",
+      "decision": "GO",
+      "bronze_rows": 449728,
+      "silver_rows": 449728,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 2.151,
+        "silver": 0.614,
+        "gate": 0.532,
+        "gold": 0.318,
+        "total": 4.044
+      },
+      "peak_memory_mb": 415.2,
+      "checks": [
+        {
+          "name": "missing_files",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.053
+        },
+        {
+          "name": "duplicates",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.339
+        },
+        {
+          "name": "revenue_reconciliation",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.066
+        },
+        {
+          "name": "sales_trend",
+          "blocking": false,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.069
+        }
+      ]
+    },
+    {
+      "run_id": "20261127-ae9de398",
+      "business_date": "2026-11-27",
+      "mode": "gate",
+      "decision": "GO",
+      "bronze_rows": 494607,
+      "silver_rows": 494607,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 1.841,
+        "silver": 0.483,
+        "gate": 0.188,
+        "gold": 0.169,
+        "total": 2.935
+      },
+      "peak_memory_mb": 415.2,
+      "checks": [
+        {
+          "name": "missing_files",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.016
+        },
+        {
+          "name": "duplicates",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.087
+        },
+        {
+          "name": "revenue_reconciliation",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.028
+        },
+        {
+          "name": "sales_trend",
+          "blocking": false,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.054
+        }
+      ]
+    },
+    {
+      "run_id": "20261128-a6033a09",
+      "business_date": "2026-11-28",
+      "mode": "gate",
+      "decision": "GO",
+      "bronze_rows": 607429,
+      "silver_rows": 607429,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 3.437,
+        "silver": 1.061,
+        "gate": 0.355,
+        "gold": 0.199,
+        "total": 5.344
+      },
+      "peak_memory_mb": 417.8,
+      "checks": [
+        {
+          "name": "missing_files",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.101
+        },
+        {
+          "name": "duplicates",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.148
+        },
+        {
+          "name": "revenue_reconciliation",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.038
+        },
+        {
+          "name": "sales_trend",
+          "blocking": false,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.062
+        }
+      ]
+    },
+    {
+      "run_id": "20261129-64b19bf6",
+      "business_date": "2026-11-29",
+      "mode": "gate",
+      "decision": "GO",
+      "bronze_rows": 382599,
+      "silver_rows": 382599,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 2.694,
+        "silver": 0.735,
+        "gate": 0.25,
+        "gold": 0.275,
+        "total": 4.242
+      },
+      "peak_memory_mb": 417.8,
+      "checks": [
+        {
+          "name": "missing_files",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.028
+        },
+        {
+          "name": "duplicates",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.073
+        },
+        {
+          "name": "revenue_reconciliation",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.031
+        },
+        {
+          "name": "sales_trend",
+          "blocking": false,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.117
+        }
+      ]
+    }
+  ],
+  "history_without_gate": [
+    {
+      "run_id": "20261102-a3d7a88a",
+      "business_date": "2026-11-02",
+      "mode": "no_gate",
+      "decision": "PUBLISHED_UNCHECKED",
+      "bronze_rows": 382019,
+      "silver_rows": 382019,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 1.927,
+        "silver": 1.093,
+        "gold": 0.282,
+        "total": 3.714
+      },
+      "peak_memory_mb": 246.3,
+      "checks": []
+    },
+    {
+      "run_id": "20261103-34166459",
+      "business_date": "2026-11-03",
+      "mode": "no_gate",
+      "decision": "PUBLISHED_UNCHECKED",
+      "bronze_rows": 404524,
+      "silver_rows": 404524,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 2.527,
+        "silver": 0.569,
+        "gold": 0.264,
+        "total": 3.751
+      },
+      "peak_memory_mb": 304.3,
+      "checks": []
+    },
+    {
+      "run_id": "20261104-c52155a8",
+      "business_date": "2026-11-04",
+      "mode": "no_gate",
+      "decision": "PUBLISHED_UNCHECKED",
+      "bronze_rows": 427113,
+      "silver_rows": 427113,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 1.917,
+        "silver": 0.395,
+        "gold": 0.112,
+        "total": 2.666
+      },
+      "peak_memory_mb": 319.3,
+      "checks": []
+    },
+    {
+      "run_id": "20261105-7019c4fc",
+      "business_date": "2026-11-05",
+      "mode": "no_gate",
+      "decision": "PUBLISHED_UNCHECKED",
+      "bronze_rows": 449002,
+      "silver_rows": 449002,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 2.311,
+        "silver": 0.714,
+        "gold": 0.394,
+        "total": 3.751
+      },
+      "peak_memory_mb": 319.3,
+      "checks": []
+    },
+    {
+      "run_id": "20261106-3f9ea8ba",
+      "business_date": "2026-11-06",
+      "mode": "no_gate",
+      "decision": "PUBLISHED_UNCHECKED",
+      "bronze_rows": 495014,
+      "silver_rows": 495014,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 2.268,
+        "silver": 0.603,
+        "gold": 0.326,
+        "total": 3.533
+      },
+      "peak_memory_mb": 356.9,
+      "checks": []
+    },
+    {
+      "run_id": "20261107-b69f26c6",
+      "business_date": "2026-11-07",
+      "mode": "no_gate",
+      "decision": "PUBLISHED_UNCHECKED",
+      "bronze_rows": 607744,
+      "silver_rows": 607744,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 3.184,
+        "silver": 0.48,
+        "gold": 0.183,
+        "total": 4.112
+      },
+      "peak_memory_mb": 408.1,
+      "checks": []
+    },
+    {
+      "run_id": "20261108-025da0b2",
+      "business_date": "2026-11-08",
+      "mode": "no_gate",
+      "decision": "PUBLISHED_UNCHECKED",
+      "bronze_rows": 382683,
+      "silver_rows": 382683,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 2.886,
+        "silver": 0.752,
+        "gold": 0.205,
+        "total": 4.114
+      },
+      "peak_memory_mb": 408.1,
+      "checks": []
+    },
+    {
+      "run_id": "20261109-129c8cdc",
+      "business_date": "2026-11-09",
+      "mode": "no_gate",
+      "decision": "PUBLISHED_UNCHECKED",
+      "bronze_rows": 382371,
+      "silver_rows": 382371,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 2.653,
+        "silver": 0.756,
+        "gold": 0.223,
+        "total": 3.922
+      },
+      "peak_memory_mb": 408.1,
+      "checks": []
+    },
+    {
+      "run_id": "20261110-626beddd",
+      "business_date": "2026-11-10",
+      "mode": "no_gate",
+      "decision": "PUBLISHED_UNCHECKED",
+      "bronze_rows": 405372,
+      "silver_rows": 405372,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 2.825,
+        "silver": 0.763,
+        "gold": 0.205,
+        "total": 4.114
+      },
+      "peak_memory_mb": 408.1,
+      "checks": []
+    },
+    {
+      "run_id": "20261111-80fae443",
+      "business_date": "2026-11-11",
+      "mode": "no_gate",
+      "decision": "PUBLISHED_UNCHECKED",
+      "bronze_rows": 426865,
+      "silver_rows": 426865,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 2.698,
+        "silver": 0.902,
+        "gold": 0.611,
+        "total": 4.61
+      },
+      "peak_memory_mb": 408.1,
+      "checks": []
+    },
+    {
+      "run_id": "20261112-1b7461fd",
+      "business_date": "2026-11-12",
+      "mode": "no_gate",
+      "decision": "PUBLISHED_UNCHECKED",
+      "bronze_rows": 449673,
+      "silver_rows": 449673,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 5.467,
+        "silver": 0.934,
+        "gold": 0.281,
+        "total": 8.129
+      },
+      "peak_memory_mb": 408.1,
+      "checks": []
+    },
+    {
+      "run_id": "20261113-88dfbd0a",
+      "business_date": "2026-11-13",
+      "mode": "no_gate",
+      "decision": "PUBLISHED_UNCHECKED",
+      "bronze_rows": 493630,
+      "silver_rows": 493630,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 4.659,
+        "silver": 0.623,
+        "gold": 0.168,
+        "total": 5.853
+      },
+      "peak_memory_mb": 408.1,
+      "checks": []
+    },
+    {
+      "run_id": "20261114-edd5e0ba",
+      "business_date": "2026-11-14",
+      "mode": "no_gate",
+      "decision": "PUBLISHED_UNCHECKED",
+      "bronze_rows": 608093,
+      "silver_rows": 608093,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 3.509,
+        "silver": 0.778,
+        "gold": 0.22,
+        "total": 4.744
+      },
+      "peak_memory_mb": 408.1,
+      "checks": []
+    },
+    {
+      "run_id": "20261115-6e815970",
+      "business_date": "2026-11-15",
+      "mode": "no_gate",
+      "decision": "PUBLISHED_UNCHECKED",
+      "bronze_rows": 381572,
+      "silver_rows": 381572,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 3.162,
+        "silver": 0.805,
+        "gold": 0.225,
+        "total": 4.514
+      },
+      "peak_memory_mb": 408.1,
+      "checks": []
+    },
+    {
+      "run_id": "20261116-bd805c38",
+      "business_date": "2026-11-16",
+      "mode": "no_gate",
+      "decision": "PUBLISHED_UNCHECKED",
+      "bronze_rows": 381949,
+      "silver_rows": 381949,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 2.537,
+        "silver": 0.838,
+        "gold": 0.26,
+        "total": 3.918
+      },
+      "peak_memory_mb": 408.1,
+      "checks": []
+    },
+    {
+      "run_id": "20261117-d040388b",
+      "business_date": "2026-11-17",
+      "mode": "no_gate",
+      "decision": "PUBLISHED_UNCHECKED",
+      "bronze_rows": 404459,
+      "silver_rows": 404459,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 2.264,
+        "silver": 0.538,
+        "gold": 0.171,
+        "total": 3.353
+      },
+      "peak_memory_mb": 408.1,
+      "checks": []
+    },
+    {
+      "run_id": "20261118-2157f55c",
+      "business_date": "2026-11-18",
+      "mode": "no_gate",
+      "decision": "PUBLISHED_UNCHECKED",
+      "bronze_rows": 426790,
+      "silver_rows": 426790,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 2.33,
+        "silver": 0.65,
+        "gold": 0.343,
+        "total": 3.574
+      },
+      "peak_memory_mb": 408.1,
+      "checks": []
+    },
+    {
+      "run_id": "20261119-50b2d17d",
+      "business_date": "2026-11-19",
+      "mode": "no_gate",
+      "decision": "PUBLISHED_UNCHECKED",
+      "bronze_rows": 450024,
+      "silver_rows": 450024,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 2.491,
+        "silver": 0.544,
+        "gold": 0.178,
+        "total": 3.452
+      },
+      "peak_memory_mb": 408.1,
+      "checks": []
+    },
+    {
+      "run_id": "20261120-b0b376fd",
+      "business_date": "2026-11-20",
+      "mode": "no_gate",
+      "decision": "PUBLISHED_UNCHECKED",
+      "bronze_rows": 495227,
+      "silver_rows": 495227,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 2.337,
+        "silver": 0.433,
+        "gold": 0.18,
+        "total": 3.166
+      },
+      "peak_memory_mb": 408.1,
+      "checks": []
+    },
+    {
+      "run_id": "20261121-a47c63af",
+      "business_date": "2026-11-21",
+      "mode": "no_gate",
+      "decision": "PUBLISHED_UNCHECKED",
+      "bronze_rows": 608139,
+      "silver_rows": 608139,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 3.647,
+        "silver": 0.887,
+        "gold": 0.331,
+        "total": 5.107
+      },
+      "peak_memory_mb": 408.1,
+      "checks": []
+    },
+    {
+      "run_id": "20261122-6e068906",
+      "business_date": "2026-11-22",
+      "mode": "no_gate",
+      "decision": "PUBLISHED_UNCHECKED",
+      "bronze_rows": 382663,
+      "silver_rows": 382663,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 3.36,
+        "silver": 0.834,
+        "gold": 0.233,
+        "total": 4.777
+      },
+      "peak_memory_mb": 408.1,
+      "checks": []
+    },
+    {
+      "run_id": "20261123-542e12fa",
+      "business_date": "2026-11-23",
+      "mode": "no_gate",
+      "decision": "PUBLISHED_UNCHECKED",
+      "bronze_rows": 382693,
+      "silver_rows": 382693,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 2.676,
+        "silver": 0.805,
+        "gold": 0.265,
+        "total": 4.182
+      },
+      "peak_memory_mb": 408.1,
+      "checks": []
+    },
+    {
+      "run_id": "20261124-30b965ad",
+      "business_date": "2026-11-24",
+      "mode": "no_gate",
+      "decision": "PUBLISHED_UNCHECKED",
+      "bronze_rows": 404543,
+      "silver_rows": 404543,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 3.834,
+        "silver": 0.777,
+        "gold": 0.248,
+        "total": 5.394
+      },
+      "peak_memory_mb": 408.1,
+      "checks": []
+    },
+    {
+      "run_id": "20261125-71765ddf",
+      "business_date": "2026-11-25",
+      "mode": "no_gate",
+      "decision": "PUBLISHED_UNCHECKED",
+      "bronze_rows": 427832,
+      "silver_rows": 427832,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 3.751,
+        "silver": 1.324,
+        "gold": 0.24,
+        "total": 5.792
+      },
+      "peak_memory_mb": 408.1,
+      "checks": []
+    },
+    {
+      "run_id": "20261126-c4dd41c1",
+      "business_date": "2026-11-26",
+      "mode": "no_gate",
+      "decision": "PUBLISHED_UNCHECKED",
+      "bronze_rows": 449728,
+      "silver_rows": 449728,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 2.697,
+        "silver": 0.852,
+        "gold": 0.241,
+        "total": 4.361
+      },
+      "peak_memory_mb": 408.1,
+      "checks": []
+    },
+    {
+      "run_id": "20261127-5005dafa",
+      "business_date": "2026-11-27",
+      "mode": "no_gate",
+      "decision": "PUBLISHED_UNCHECKED",
+      "bronze_rows": 494607,
+      "silver_rows": 494607,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 3.626,
+        "silver": 0.585,
+        "gold": 0.204,
+        "total": 4.741
+      },
+      "peak_memory_mb": 408.1,
+      "checks": []
+    },
+    {
+      "run_id": "20261128-f263eb4c",
+      "business_date": "2026-11-28",
+      "mode": "no_gate",
+      "decision": "PUBLISHED_UNCHECKED",
+      "bronze_rows": 607429,
+      "silver_rows": 607429,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 3.68,
+        "silver": 0.745,
+        "gold": 0.201,
+        "total": 4.893
+      },
+      "peak_memory_mb": 416.8,
+      "checks": []
+    },
+    {
+      "run_id": "20261129-ac2daf82",
+      "business_date": "2026-11-29",
+      "mode": "no_gate",
+      "decision": "PUBLISHED_UNCHECKED",
+      "bronze_rows": 382599,
+      "silver_rows": 382599,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 3.186,
+        "silver": 0.513,
+        "gold": 0.158,
+        "total": 4.088
+      },
+      "peak_memory_mb": 416.8,
+      "checks": []
+    }
+  ],
+  "comparison_before_replay": [
+    {
+      "date": "2026-11-30",
+      "pipeline": "with_gate",
+      "status": "published",
+      "stores": 450,
+      "wrong_currencies": {},
+      "max_error_pct": 0.0
+    },
+    {
+      "date": "2026-11-30",
+      "pipeline": "without_gate",
+      "status": "published",
+      "stores": 450,
+      "wrong_currencies": {},
+      "max_error_pct": 0.0
+    },
+    {
+      "date": "2026-12-01",
+      "pipeline": "with_gate",
+      "status": "not published",
+      "stores": 0,
+      "wrong_currencies": null,
+      "max_error_pct": null
+    },
+    {
+      "date": "2026-12-01",
+      "pipeline": "without_gate",
+      "status": "published",
+      "stores": 449,
+      "wrong_currencies": {
+        "EUR": -0.65
+      },
+      "max_error_pct": -0.65
+    },
+    {
+      "date": "2026-12-02",
+      "pipeline": "with_gate",
+      "status": "not published",
+      "stores": 0,
+      "wrong_currencies": null,
+      "max_error_pct": null
+    },
+    {
+      "date": "2026-12-02",
+      "pipeline": "without_gate",
+      "status": "published",
+      "stores": 450,
+      "wrong_currencies": {
+        "USD": 3.74
+      },
+      "max_error_pct": 3.74
+    },
+    {
+      "date": "2026-12-03",
+      "pipeline": "with_gate",
+      "status": "published",
+      "stores": 450,
+      "wrong_currencies": {},
+      "max_error_pct": -0.0
+    },
+    {
+      "date": "2026-12-03",
+      "pipeline": "without_gate",
+      "status": "published",
+      "stores": 450,
+      "wrong_currencies": {},
+      "max_error_pct": -0.0
+    }
+  ],
+  "freshness_before_replay": [
+    {
+      "certified_through": "2026-11-30",
+      "last_published_at": "2026-12-13 14:57:40.830301+00:00",
+      "days_waiting": "2026-12-01, 2026-12-02"
+    }
+  ],
+  "comparison_after_replay": [
+    {
+      "date": "2026-11-30",
+      "pipeline": "with_gate",
+      "status": "published",
+      "stores": 450,
+      "wrong_currencies": {},
+      "max_error_pct": -0.0
+    },
+    {
+      "date": "2026-11-30",
+      "pipeline": "without_gate",
+      "status": "published",
+      "stores": 450,
+      "wrong_currencies": {},
+      "max_error_pct": -0.0
+    },
+    {
+      "date": "2026-12-01",
+      "pipeline": "with_gate",
+      "status": "published",
+      "stores": 450,
+      "wrong_currencies": {},
+      "max_error_pct": 0.0
+    },
+    {
+      "date": "2026-12-01",
+      "pipeline": "without_gate",
+      "status": "published",
+      "stores": 449,
+      "wrong_currencies": {
+        "EUR": -0.65
+      },
+      "max_error_pct": -0.65
+    },
+    {
+      "date": "2026-12-02",
+      "pipeline": "with_gate",
+      "status": "published",
+      "stores": 450,
+      "wrong_currencies": {},
+      "max_error_pct": -0.0
+    },
+    {
+      "date": "2026-12-02",
+      "pipeline": "without_gate",
+      "status": "published",
+      "stores": 450,
+      "wrong_currencies": {
+        "USD": 3.74
+      },
+      "max_error_pct": 3.74
+    },
+    {
+      "date": "2026-12-03",
+      "pipeline": "with_gate",
+      "status": "published",
+      "stores": 450,
+      "wrong_currencies": {},
+      "max_error_pct": 0.0
+    },
+    {
+      "date": "2026-12-03",
+      "pipeline": "without_gate",
+      "status": "published",
+      "stores": 450,
+      "wrong_currencies": {},
+      "max_error_pct": 0.0
+    }
+  ],
+  "freshness_after_replay": [
+    {
+      "certified_through": "2026-12-03",
+      "last_published_at": "2026-12-13 14:58:12.659371+00:00",
+      "days_waiting": "None"
+    }
+  ],
+  "idempotence": {
+    "first": {
+      "stores": "450",
+      "lines": "427251",
+      "revenue": "230970862763.51",
+      "run_id": "20261202-1a95139d"
+    },
+    "second": {
+      "stores": "450",
+      "lines": "427251",
+      "revenue": "230970862763.51",
+      "run_id": "20261202-687f94b6"
+    },
+    "second_run": {
+      "run_id": "20261202-687f94b6",
+      "business_date": "2026-12-02",
+      "mode": "gate",
+      "decision": "GO",
+      "bronze_rows": 427251,
+      "silver_rows": 427251,
+      "rejected_rows": 0,
+      "gold_rows": 450,
+      "timings_s": {
+        "bronze": 2.298,
+        "silver": 0.827,
+        "gate": 0.479,
+        "gold": 0.415,
+        "total": 4.308
+      },
+      "peak_memory_mb": 278.4,
+      "checks": [
+        {
+          "name": "missing_files",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.042
+        },
+        {
+          "name": "duplicates",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.253
+        },
+        {
+          "name": "revenue_reconciliation",
+          "blocking": true,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.068
+        },
+        {
+          "name": "sales_trend",
+          "blocking": false,
+          "issues": 0,
+          "status": "PASS",
+          "sample": [],
+          "seconds": 0.111
+        }
+      ]
+    },
+    "identical": true
+  },
+  "day_status": [
+    {
+      "business_date": "2026-11-30",
+      "latest_decision": "GO",
+      "latest_run_at": "2026-12-13 14:56:15.284119+00:00",
+      "published_run_id": "20261130-9b0e06cb",
+      "published_at": "2026-12-13 14:56:15.102100+00:00",
+      "published": "True"
+    },
+    {
+      "business_date": "2026-12-01",
+      "latest_decision": "GO",
+      "latest_run_at": "2026-12-13 14:57:59.407795+00:00",
+      "published_run_id": "20261201-71a87874",
+      "published_at": "2026-12-13 14:57:59.243209+00:00",
+      "published": "True"
+    },
+    {
+      "business_date": "2026-12-02",
+      "latest_decision": "GO",
+      "latest_run_at": "2026-12-13 14:58:20.349668+00:00",
+      "published_run_id": "20261202-687f94b6",
+      "published_at": "2026-12-13 14:58:19.935221+00:00",
+      "published": "True"
+    },
+    {
+      "business_date": "2026-12-03",
+      "latest_decision": "GO_WITH_ALERT",
+      "latest_run_at": "2026-12-13 14:57:41.018150+00:00",
+      "published_run_id": "20261203-46733069",
+      "published_at": "2026-12-13 14:57:40.830301+00:00",
+      "published": "True"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+1. Reset the two targets
+  $ compose exec -T postgres sh -c psql -U "$POSTGRES_USER" -d postgres -c "DROP DATABASE IF EXISTS sales WITH (FORCE)"
+  $ compose exec -T postgres sh -c psql -U "$POSTGRES_USER" -d postgres -c "CREATE DATABASE sales"
+  $ compose exec -T postgres sh -c psql -U "$POSTGRES_USER" -d postgres -c "DROP DATABASE IF EXISTS sales_nogate WITH (FORCE)"
+  $ compose exec -T postgres sh -c psql -U "$POSTGRES_USER" -d postgres -c "CREATE DATABASE sales_nogate"
+2. Publish the 28-day history in both pipelines
+  $ scripts/run_pipeline.py --init --json C:\DuckDB\duckdb-quality-gate\results\runs\with_gate_init.json
+  $ scripts/run_pipeline.py --start 2026-11-02 --days 28 --json C:\DuckDB\duckdb-quality-gate\results\runs\with_gate_history.json
+  $ scripts/run_pipeline.py --init --no-gate --json C:\DuckDB\duckdb-quality-gate\results\runs\without_gate_init.json
+  $ scripts/run_pipeline.py --start 2026-11-02 --days 28 --no-gate --json C:\DuckDB\duckdb-quality-gate\results\runs\without_gate_history.json
+3. Scenarios: same files, two pipelines
+  $ scripts/generate_store_files.py --start 2026-11-30 --days 1 --zero-sales-store S121
+  $ scripts/run_pipeline.py --date 2026-11-30 --json C:\DuckDB\duckdb-quality-gate\results\runs\with_gate_2026-11-30.json
+  $ scripts/run_pipeline.py --date 2026-11-30 --no-gate --json C:\DuckDB\duckdb-quality-gate\results\runs\without_gate_2026-11-30.json
+  $ scripts/generate_store_files.py --start 2026-12-01 --days 1 --missing-store S053
+  $ scripts/run_pipeline.py --date 2026-12-01 --json C:\DuckDB\duckdb-quality-gate\results\runs\with_gate_2026-12-01.json
+  $ scripts/run_pipeline.py --date 2026-12-01 --no-gate --json C:\DuckDB\duckdb-quality-gate\results\runs\without_gate_2026-12-01.json
+  $ scripts/generate_store_files.py --start 2026-12-02 --days 1 --duplicate-store S414
+  $ scripts/run_pipeline.py --date 2026-12-02 --json C:\DuckDB\duckdb-quality-gate\results\runs\with_gate_2026-12-02.json
+  $ scripts/run_pipeline.py --date 2026-12-02 --no-gate --json C:\DuckDB\duckdb-quality-gate\results\runs\without_gate_2026-12-02.json
+  $ scripts/generate_store_files.py --start 2026-12-03 --days 1 --sales-drop France:0.30
+  $ scripts/run_pipeline.py --date 2026-12-03 --json C:\DuckDB\duckdb-quality-gate\results\runs\with_gate_2026-12-03.json
+  $ scripts/run_pipeline.py --date 2026-12-03 --no-gate --json C:\DuckDB\duckdb-quality-gate\results\runs\without_gate_2026-12-03.json
+
+== Dashboard vs reality (before replay)
+   {'date': '2026-11-30', 'pipeline': 'with_gate', 'status': 'published', 'stores': 450, 'wrong_currencies': {}, 'max_error_pct': 0.0}
+   {'date': '2026-11-30', 'pipeline': 'without_gate', 'status': 'published', 'stores': 450, 'wrong_currencies': {}, 'max_error_pct': 0.0}
+   {'date': '2026-12-01', 'pipeline': 'with_gate', 'status': 'not published', 'stores': 0, 'wrong_currencies': None, 'max_error_pct': None}
+   {'date': '2026-12-01', 'pipeline': 'without_gate', 'status': 'published', 'stores': 449, 'wrong_currencies': {'EUR': -0.65}, 'max_error_pct': -0.65}
+   {'date': '2026-12-02', 'pipeline': 'with_gate', 'status': 'not published', 'stores': 0, 'wrong_currencies': None, 'max_error_pct': None}
+   {'date': '2026-12-02', 'pipeline': 'without_gate', 'status': 'published', 'stores': 450, 'wrong_currencies': {'USD': 3.74}, 'max_error_pct': 3.74}
+   {'date': '2026-12-03', 'pipeline': 'with_gate', 'status': 'published', 'stores': 450, 'wrong_currencies': {}, 'max_error_pct': -0.0}
+   {'date': '2026-12-03', 'pipeline': 'without_gate', 'status': 'published', 'stores': 450, 'wrong_currencies': {}, 'max_error_pct': -0.0}
+  freshness: [{'certified_through': '2026-11-30', 'last_published_at': '2026-12-13 14:57:40.830301+00:00', 'days_waiting': '2026-12-01, 2026-12-02'}]
+4. Replay after correction (pipeline A only)
+  $ scripts/generate_store_files.py --start 2026-12-01 --days 1
+  $ scripts/run_pipeline.py --date 2026-12-01 --json C:\DuckDB\duckdb-quality-gate\results\runs\with_gate_2026-12-01_replay.json
+  $ scripts/generate_store_files.py --start 2026-12-02 --days 1
+  $ scripts/run_pipeline.py --date 2026-12-02 --json C:\DuckDB\duckdb-quality-gate\results\runs\with_gate_2026-12-02_replay.json
+
+== Dashboard vs reality (after replay)
+   {'date': '2026-11-30', 'pipeline': 'with_gate', 'status': 'published', 'stores': 450, 'wrong_currencies': {}, 'max_error_pct': -0.0}
+   {'date': '2026-11-30', 'pipeline': 'without_gate', 'status': 'published', 'stores': 450, 'wrong_currencies': {}, 'max_error_pct': -0.0}
+   {'date': '2026-12-01', 'pipeline': 'with_gate', 'status': 'published', 'stores': 450, 'wrong_currencies': {}, 'max_error_pct': 0.0}
+   {'date': '2026-12-01', 'pipeline': 'without_gate', 'status': 'published', 'stores': 449, 'wrong_currencies': {'EUR': -0.65}, 'max_error_pct': -0.65}
+   {'date': '2026-12-02', 'pipeline': 'with_gate', 'status': 'published', 'stores': 450, 'wrong_currencies': {}, 'max_error_pct': -0.0}
+   {'date': '2026-12-02', 'pipeline': 'without_gate', 'status': 'published', 'stores': 450, 'wrong_currencies': {'USD': 3.74}, 'max_error_pct': 3.74}
+   {'date': '2026-12-03', 'pipeline': 'with_gate', 'status': 'published', 'stores': 450, 'wrong_currencies': {}, 'max_error_pct': 0.0}
+   {'date': '2026-12-03', 'pipeline': 'without_gate', 'status': 'published', 'stores': 450, 'wrong_currencies': {}, 'max_error_pct': 0.0}
+  freshness: [{'certified_through': '2026-12-03', 'last_published_at': '2026-12-13 14:58:12.659371+00:00', 'days_waiting': 'None'}]
+5. Idempotence: replay 2026-12-02 a second time, gold must be identical
+  $ scripts/run_pipeline.py --date 2026-12-02 --json C:\DuckDB\duckdb-quality-gate\results\runs\with_gate_2026-12-02_replay2.json
+   True {'stores': '450', 'lines': '427251', 'revenue': '230970862763.51', 'run_id': '20261202-1a95139d'} {'stores': '450', 'lines': '427251', 'revenue': '230970862763.51', 'run_id': '20261202-687f94b6'}
+
+Saved results/experiment.json

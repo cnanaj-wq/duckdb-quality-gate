@@ -1,0 +1,15 @@
+PostgreSQL 17 (default settings, no index) - check "missing_files" on 3,827,496 rows (scale x10)
+Observed on 2026-12-13 during a first comparison run (median 121.8 s over 3 runs), then reproduced
+with EXPLAIN ANALYZE below. A later full run of scripts/compare_postgres.py measured 1.19 s for the
+same query: the planner does not always pick this plan. With an index on (business_date, store_id)
+the query takes about 0.01 s.
+
+Nested Loop Anti Join  (cost=0.00..171266.35 rows=1 width=5) (actual time=188403.942..188403.944 rows=0 loops=1)
+  Join Filter: ((l.store_id)::text = (s.store_id)::text)
+  Rows Removed by Join Filter: 858775307
+  ->  Seq Scan on stores s  (cost=0.00..9.50 rows=450 width=5) (actual time=7.177..7.907 rows=450 loops=1)
+        Filter: is_active
+  ->  Seq Scan on sales_lines l  (cost=0.00..150326.55 rows=3827724 width=5) (actual time=0.007..244.747 rows=1908391 loops=450)
+        Filter: (business_date = '2026-11-30'::date)
+Planning Time: 0.351 ms
+Execution Time: 188427.575 ms

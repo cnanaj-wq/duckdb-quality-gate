@@ -1,0 +1,26 @@
+# Secrets (local lab only)
+.env
+
+# Generated data and databases (rebuilt by the scripts)
+data/landing/
+data/truth/
+data/bench/
+warehouse/
+results/runs/
+*.duckdb
+*.duckdb.wal
+
+# Python
+__pycache__/
+.venv/
+
+# Airflow
+logs/
+
+# Private review preview (local only, not part of the repository)
+article/preview/
+article/build_preview.py
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/

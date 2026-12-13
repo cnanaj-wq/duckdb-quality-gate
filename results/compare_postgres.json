@@ -1,0 +1,83 @@
+[
+  {
+    "scale": 1,
+    "rows": 381791,
+    "postgres_load_s": 1.873,
+    "postgres_analyze_s": 0.566,
+    "checks": {
+      "missing_files": {
+        "duckdb_s": 0.008,
+        "postgres_default_s": 0.005,
+        "postgres_indexed_s": 0.004
+      },
+      "duplicates": {
+        "duckdb_s": 0.037,
+        "postgres_default_s": 0.648,
+        "postgres_indexed_s": 0.193
+      },
+      "revenue_reconciliation": {
+        "duckdb_s": 0.016,
+        "postgres_default_s": 0.064,
+        "postgres_indexed_s": 0.057
+      }
+    },
+    "postgres_index_build_s": 1.486,
+    "total_duckdb_s": 0.061,
+    "total_postgres_default_s": 0.717,
+    "total_postgres_indexed_s": 0.254
+  },
+  {
+    "scale": 10,
+    "rows": 3821891,
+    "postgres_load_s": 13.75,
+    "postgres_analyze_s": 0.555,
+    "checks": {
+      "missing_files": {
+        "duckdb_s": 0.011,
+        "postgres_default_s": 0.003,
+        "postgres_indexed_s": 0.005
+      },
+      "duplicates": {
+        "duckdb_s": 0.445,
+        "postgres_default_s": 6.452,
+        "postgres_indexed_s": 1.765
+      },
+      "revenue_reconciliation": {
+        "duckdb_s": 0.031,
+        "postgres_default_s": 0.509,
+        "postgres_indexed_s": 0.574
+      }
+    },
+    "postgres_index_build_s": 12.234,
+    "total_duckdb_s": 0.487,
+    "total_postgres_default_s": 6.964,
+    "total_postgres_indexed_s": 2.344
+  },
+  {
+    "scale": 25,
+    "rows": 9560242,
+    "postgres_load_s": 28.34,
+    "postgres_analyze_s": 0.747,
+    "checks": {
+      "missing_files": {
+        "duckdb_s": 0.012,
+        "postgres_default_s": 0.004,
+        "postgres_indexed_s": 0.002
+      },
+      "duplicates": {
+        "duckdb_s": 1.513,
+        "postgres_default_s": 16.045,
+        "postgres_indexed_s": 5.366
+      },
+      "revenue_reconciliation": {
+        "duckdb_s": 0.043,
+        "postgres_default_s": 1.085,
+        "postgres_indexed_s": 1.153
+      }
+    },
+    "postgres_index_build_s": 23.334,
+    "total_duckdb_s": 1.568,
+    "total_postgres_default_s": 17.134,
+    "total_postgres_indexed_s": 6.521
+  }
+]

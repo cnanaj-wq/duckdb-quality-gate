@@ -1,0 +1,11 @@
+product_id,product_name,category,base_price
+P001,Running Shoes,Shoes,120.0
+P002,Football Jersey,Clothing,75.0
+P003,Tennis Racket,Equipment,200.0
+P004,Basketball,Equipment,60.0
+P005,Weightlifting Gloves,Accessories,25.0
+P006,Cycling Helmet,Equipment,150.0
+P007,Yoga Mat,Accessories,50.0
+P008,Hiking Backpack,Equipment,180.0
+P009,Swimming Goggles,Accessories,40.0
+P010,Golf Club Set,Equipment,500.0

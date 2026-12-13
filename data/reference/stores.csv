@@ -1,0 +1,451 @@
+store_id,store_name,city,country,currency,is_active
+S001,Active Life,Calgary,Canada,CAD,true
+S002,Athlete's Corner,Calgary,Canada,CAD,true
+S003,Champion Gear,Calgary,Canada,CAD,true
+S004,Pro Fitness,Calgary,Canada,CAD,true
+S005,Sports Hub,Calgary,Canada,CAD,true
+S006,Active Life,Montreal,Canada,CAD,true
+S007,Athlete's Corner,Montreal,Canada,CAD,true
+S008,Champion Gear,Montreal,Canada,CAD,true
+S009,Pro Fitness,Montreal,Canada,CAD,true
+S010,Sports Hub,Montreal,Canada,CAD,true
+S011,Active Life,Ottawa,Canada,CAD,true
+S012,Athlete's Corner,Ottawa,Canada,CAD,true
+S013,Champion Gear,Ottawa,Canada,CAD,true
+S014,Pro Fitness,Ottawa,Canada,CAD,true
+S015,Sports Hub,Ottawa,Canada,CAD,true
+S016,Active Life,Toronto,Canada,CAD,true
+S017,Athlete's Corner,Toronto,Canada,CAD,true
+S018,Champion Gear,Toronto,Canada,CAD,true
+S019,Pro Fitness,Toronto,Canada,CAD,true
+S020,Sports Hub,Toronto,Canada,CAD,true
+S021,Active Life,Vancouver,Canada,CAD,true
+S022,Athlete's Corner,Vancouver,Canada,CAD,true
+S023,Champion Gear,Vancouver,Canada,CAD,true
+S024,Pro Fitness,Vancouver,Canada,CAD,true
+S025,Sports Hub,Vancouver,Canada,CAD,true
+S026,Active Life,Beijing,China,CNY,true
+S027,Athlete's Corner,Beijing,China,CNY,true
+S028,Champion Gear,Beijing,China,CNY,true
+S029,Pro Fitness,Beijing,China,CNY,true
+S030,Sports Hub,Beijing,China,CNY,true
+S031,Active Life,Chengdu,China,CNY,true
+S032,Athlete's Corner,Chengdu,China,CNY,true
+S033,Champion Gear,Chengdu,China,CNY,true
+S034,Pro Fitness,Chengdu,China,CNY,true
+S035,Sports Hub,Chengdu,China,CNY,true
+S036,Active Life,Guangzhou,China,CNY,true
+S037,Athlete's Corner,Guangzhou,China,CNY,true
+S038,Champion Gear,Guangzhou,China,CNY,true
+S039,Pro Fitness,Guangzhou,China,CNY,true
+S040,Sports Hub,Guangzhou,China,CNY,true
+S041,Active Life,Shanghai,China,CNY,true
+S042,Athlete's Corner,Shanghai,China,CNY,true
+S043,Champion Gear,Shanghai,China,CNY,true
+S044,Pro Fitness,Shanghai,China,CNY,true
+S045,Sports Hub,Shanghai,China,CNY,true
+S046,Active Life,Shenzhen,China,CNY,true
+S047,Athlete's Corner,Shenzhen,China,CNY,true
+S048,Champion Gear,Shenzhen,China,CNY,true
+S049,Pro Fitness,Shenzhen,China,CNY,true
+S050,Sports Hub,Shenzhen,China,CNY,true
+S051,Active Life,Lyon,France,EUR,true
+S052,Athlete's Corner,Lyon,France,EUR,true
+S053,Champion Gear,Lyon,France,EUR,true
+S054,Pro Fitness,Lyon,France,EUR,true
+S055,Sports Hub,Lyon,France,EUR,true
+S056,Active Life,Marseille,France,EUR,true
+S057,Athlete's Corner,Marseille,France,EUR,true
+S058,Champion Gear,Marseille,France,EUR,true
+S059,Pro Fitness,Marseille,France,EUR,true
+S060,Sports Hub,Marseille,France,EUR,true
+S061,Active Life,Nice,France,EUR,true
+S062,Athlete's Corner,Nice,France,EUR,true
+S063,Champion Gear,Nice,France,EUR,true
+S064,Pro Fitness,Nice,France,EUR,true
+S065,Sports Hub,Nice,France,EUR,true
+S066,Active Life,Paris,France,EUR,true
+S067,Athlete's Corner,Paris,France,EUR,true
+S068,Champion Gear,Paris,France,EUR,true
+S069,Pro Fitness,Paris,France,EUR,true
+S070,Sports Hub,Paris,France,EUR,true
+S071,Active Life,Toulouse,France,EUR,true
+S072,Athlete's Corner,Toulouse,France,EUR,true
+S073,Champion Gear,Toulouse,France,EUR,true
+S074,Pro Fitness,Toulouse,France,EUR,true
+S075,Sports Hub,Toulouse,France,EUR,true
+S076,Active Life,Berlin,Germany,EUR,true
+S077,Athlete's Corner,Berlin,Germany,EUR,true
+S078,Champion Gear,Berlin,Germany,EUR,true
+S079,Pro Fitness,Berlin,Germany,EUR,true
+S080,Sports Hub,Berlin,Germany,EUR,true
+S081,Active Life,Cologne,Germany,EUR,true
+S082,Athlete's Corner,Cologne,Germany,EUR,true
+S083,Champion Gear,Cologne,Germany,EUR,true
+S084,Pro Fitness,Cologne,Germany,EUR,true
+S085,Sports Hub,Cologne,Germany,EUR,true
+S086,Active Life,Frankfurt,Germany,EUR,true
+S087,Athlete's Corner,Frankfurt,Germany,EUR,true
+S088,Champion Gear,Frankfurt,Germany,EUR,true
+S089,Pro Fitness,Frankfurt,Germany,EUR,true
+S090,Sports Hub,Frankfurt,Germany,EUR,true
+S091,Active Life,Hamburg,Germany,EUR,true
+S092,Athlete's Corner,Hamburg,Germany,EUR,true
+S093,Champion Gear,Hamburg,Germany,EUR,true
+S094,Pro Fitness,Hamburg,Germany,EUR,true
+S095,Sports Hub,Hamburg,Germany,EUR,true
+S096,Active Life,Munich,Germany,EUR,true
+S097,Athlete's Corner,Munich,Germany,EUR,true
+S098,Champion Gear,Munich,Germany,EUR,true
+S099,Pro Fitness,Munich,Germany,EUR,true
+S100,Sports Hub,Munich,Germany,EUR,true
+S101,Active Life,Bangalore,India,INR,true
+S102,Athlete's Corner,Bangalore,India,INR,true
+S103,Champion Gear,Bangalore,India,INR,true
+S104,Pro Fitness,Bangalore,India,INR,true
+S105,Sports Hub,Bangalore,India,INR,true
+S106,Active Life,Chennai,India,INR,true
+S107,Athlete's Corner,Chennai,India,INR,true
+S108,Champion Gear,Chennai,India,INR,true
+S109,Pro Fitness,Chennai,India,INR,true
+S110,Sports Hub,Chennai,India,INR,true
+S111,Active Life,Delhi,India,INR,true
+S112,Athlete's Corner,Delhi,India,INR,true
+S113,Champion Gear,Delhi,India,INR,true
+S114,Pro Fitness,Delhi,India,INR,true
+S115,Sports Hub,Delhi,India,INR,true
+S116,Active Life,Hyderabad,India,INR,true
+S117,Athlete's Corner,Hyderabad,India,INR,true
+S118,Champion Gear,Hyderabad,India,INR,true
+S119,Pro Fitness,Hyderabad,India,INR,true
+S120,Sports Hub,Hyderabad,India,INR,true
+S121,Active Life,Mumbai,India,INR,true
+S122,Athlete's Corner,Mumbai,India,INR,true
+S123,Champion Gear,Mumbai,India,INR,true
+S124,Pro Fitness,Mumbai,India,INR,true
+S125,Sports Hub,Mumbai,India,INR,true
+S126,Active Life,Bali,Indonesia,IDR,true
+S127,Athlete's Corner,Bali,Indonesia,IDR,true
+S128,Champion Gear,Bali,Indonesia,IDR,true
+S129,Pro Fitness,Bali,Indonesia,IDR,true
+S130,Sports Hub,Bali,Indonesia,IDR,true
+S131,Active Life,Bandung,Indonesia,IDR,true
+S132,Athlete's Corner,Bandung,Indonesia,IDR,true
+S133,Champion Gear,Bandung,Indonesia,IDR,true
+S134,Pro Fitness,Bandung,Indonesia,IDR,true
+S135,Sports Hub,Bandung,Indonesia,IDR,true
+S136,Active Life,Jakarta,Indonesia,IDR,true
+S137,Athlete's Corner,Jakarta,Indonesia,IDR,true
+S138,Champion Gear,Jakarta,Indonesia,IDR,true
+S139,Pro Fitness,Jakarta,Indonesia,IDR,true
+S140,Sports Hub,Jakarta,Indonesia,IDR,true
+S141,Active Life,Medan,Indonesia,IDR,true
+S142,Athlete's Corner,Medan,Indonesia,IDR,true
+S143,Champion Gear,Medan,Indonesia,IDR,true
+S144,Pro Fitness,Medan,Indonesia,IDR,true
+S145,Sports Hub,Medan,Indonesia,IDR,true
+S146,Active Life,Surabaya,Indonesia,IDR,true
+S147,Athlete's Corner,Surabaya,Indonesia,IDR,true
+S148,Champion Gear,Surabaya,Indonesia,IDR,true
+S149,Pro Fitness,Surabaya,Indonesia,IDR,true
+S150,Sports Hub,Surabaya,Indonesia,IDR,true
+S151,Active Life,Florence,Italy,EUR,true
+S152,Athlete's Corner,Florence,Italy,EUR,true
+S153,Champion Gear,Florence,Italy,EUR,true
+S154,Pro Fitness,Florence,Italy,EUR,true
+S155,Sports Hub,Florence,Italy,EUR,true
+S156,Active Life,Milan,Italy,EUR,true
+S157,Athlete's Corner,Milan,Italy,EUR,true
+S158,Champion Gear,Milan,Italy,EUR,true
+S159,Pro Fitness,Milan,Italy,EUR,true
+S160,Sports Hub,Milan,Italy,EUR,true
+S161,Active Life,Naples,Italy,EUR,true
+S162,Athlete's Corner,Naples,Italy,EUR,true
+S163,Champion Gear,Naples,Italy,EUR,true
+S164,Pro Fitness,Naples,Italy,EUR,true
+S165,Sports Hub,Naples,Italy,EUR,true
+S166,Active Life,Rome,Italy,EUR,true
+S167,Athlete's Corner,Rome,Italy,EUR,true
+S168,Champion Gear,Rome,Italy,EUR,true
+S169,Pro Fitness,Rome,Italy,EUR,true
+S170,Sports Hub,Rome,Italy,EUR,true
+S171,Active Life,Turin,Italy,EUR,true
+S172,Athlete's Corner,Turin,Italy,EUR,true
+S173,Champion Gear,Turin,Italy,EUR,true
+S174,Pro Fitness,Turin,Italy,EUR,true
+S175,Sports Hub,Turin,Italy,EUR,true
+S176,Active Life,Kyoto,Japan,JPY,true
+S177,Athlete's Corner,Kyoto,Japan,JPY,true
+S178,Champion Gear,Kyoto,Japan,JPY,true
+S179,Pro Fitness,Kyoto,Japan,JPY,true
+S180,Sports Hub,Kyoto,Japan,JPY,true
+S181,Active Life,Nagoya,Japan,JPY,true
+S182,Athlete's Corner,Nagoya,Japan,JPY,true
+S183,Champion Gear,Nagoya,Japan,JPY,true
+S184,Pro Fitness,Nagoya,Japan,JPY,true
+S185,Sports Hub,Nagoya,Japan,JPY,true
+S186,Active Life,Osaka,Japan,JPY,true
+S187,Athlete's Corner,Osaka,Japan,JPY,true
+S188,Champion Gear,Osaka,Japan,JPY,true
+S189,Pro Fitness,Osaka,Japan,JPY,true
+S190,Sports Hub,Osaka,Japan,JPY,true
+S191,Active Life,Tokyo,Japan,JPY,true
+S192,Athlete's Corner,Tokyo,Japan,JPY,true
+S193,Champion Gear,Tokyo,Japan,JPY,true
+S194,Pro Fitness,Tokyo,Japan,JPY,true
+S195,Sports Hub,Tokyo,Japan,JPY,true
+S196,Active Life,Yokohama,Japan,JPY,true
+S197,Athlete's Corner,Yokohama,Japan,JPY,true
+S198,Champion Gear,Yokohama,Japan,JPY,true
+S199,Pro Fitness,Yokohama,Japan,JPY,true
+S200,Sports Hub,Yokohama,Japan,JPY,true
+S201,Active Life,Cancun,Mexico,MXN,true
+S202,Athlete's Corner,Cancun,Mexico,MXN,true
+S203,Champion Gear,Cancun,Mexico,MXN,true
+S204,Pro Fitness,Cancun,Mexico,MXN,true
+S205,Sports Hub,Cancun,Mexico,MXN,true
+S206,Active Life,Guadalajara,Mexico,MXN,true
+S207,Athlete's Corner,Guadalajara,Mexico,MXN,true
+S208,Champion Gear,Guadalajara,Mexico,MXN,true
+S209,Pro Fitness,Guadalajara,Mexico,MXN,true
+S210,Sports Hub,Guadalajara,Mexico,MXN,true
+S211,Active Life,Mexico City,Mexico,MXN,true
+S212,Athlete's Corner,Mexico City,Mexico,MXN,true
+S213,Champion Gear,Mexico City,Mexico,MXN,true
+S214,Pro Fitness,Mexico City,Mexico,MXN,true
+S215,Sports Hub,Mexico City,Mexico,MXN,true
+S216,Active Life,Monterrey,Mexico,MXN,true
+S217,Athlete's Corner,Monterrey,Mexico,MXN,true
+S218,Champion Gear,Monterrey,Mexico,MXN,true
+S219,Pro Fitness,Monterrey,Mexico,MXN,true
+S220,Sports Hub,Monterrey,Mexico,MXN,true
+S221,Active Life,Tijuana,Mexico,MXN,true
+S222,Athlete's Corner,Tijuana,Mexico,MXN,true
+S223,Champion Gear,Tijuana,Mexico,MXN,true
+S224,Pro Fitness,Tijuana,Mexico,MXN,true
+S225,Sports Hub,Tijuana,Mexico,MXN,true
+S226,Active Life,Amsterdam,Netherlands,EUR,true
+S227,Athlete's Corner,Amsterdam,Netherlands,EUR,true
+S228,Champion Gear,Amsterdam,Netherlands,EUR,true
+S229,Pro Fitness,Amsterdam,Netherlands,EUR,true
+S230,Sports Hub,Amsterdam,Netherlands,EUR,true
+S231,Active Life,Eindhoven,Netherlands,EUR,true
+S232,Athlete's Corner,Eindhoven,Netherlands,EUR,true
+S233,Champion Gear,Eindhoven,Netherlands,EUR,true
+S234,Pro Fitness,Eindhoven,Netherlands,EUR,true
+S235,Sports Hub,Eindhoven,Netherlands,EUR,true
+S236,Active Life,Rotterdam,Netherlands,EUR,true
+S237,Athlete's Corner,Rotterdam,Netherlands,EUR,true
+S238,Champion Gear,Rotterdam,Netherlands,EUR,true
+S239,Pro Fitness,Rotterdam,Netherlands,EUR,true
+S240,Sports Hub,Rotterdam,Netherlands,EUR,true
+S241,Active Life,The Hague,Netherlands,EUR,true
+S242,Athlete's Corner,The Hague,Netherlands,EUR,true
+S243,Champion Gear,The Hague,Netherlands,EUR,true
+S244,Pro Fitness,The Hague,Netherlands,EUR,true
+S245,Sports Hub,The Hague,Netherlands,EUR,true
+S246,Active Life,Utrecht,Netherlands,EUR,true
+S247,Athlete's Corner,Utrecht,Netherlands,EUR,true
+S248,Champion Gear,Utrecht,Netherlands,EUR,true
+S249,Pro Fitness,Utrecht,Netherlands,EUR,true
+S250,Sports Hub,Utrecht,Netherlands,EUR,true
+S251,Active Life,Dammam,Saudi Arabia,SAR,true
+S252,Athlete's Corner,Dammam,Saudi Arabia,SAR,true
+S253,Champion Gear,Dammam,Saudi Arabia,SAR,true
+S254,Pro Fitness,Dammam,Saudi Arabia,SAR,true
+S255,Sports Hub,Dammam,Saudi Arabia,SAR,true
+S256,Active Life,Jeddah,Saudi Arabia,SAR,true
+S257,Athlete's Corner,Jeddah,Saudi Arabia,SAR,true
+S258,Champion Gear,Jeddah,Saudi Arabia,SAR,true
+S259,Pro Fitness,Jeddah,Saudi Arabia,SAR,true
+S260,Sports Hub,Jeddah,Saudi Arabia,SAR,true
+S261,Active Life,Mecca,Saudi Arabia,SAR,true
+S262,Athlete's Corner,Mecca,Saudi Arabia,SAR,true
+S263,Champion Gear,Mecca,Saudi Arabia,SAR,true
+S264,Pro Fitness,Mecca,Saudi Arabia,SAR,true
+S265,Sports Hub,Mecca,Saudi Arabia,SAR,true
+S266,Active Life,Medina,Saudi Arabia,SAR,true
+S267,Athlete's Corner,Medina,Saudi Arabia,SAR,true
+S268,Champion Gear,Medina,Saudi Arabia,SAR,true
+S269,Pro Fitness,Medina,Saudi Arabia,SAR,true
+S270,Sports Hub,Medina,Saudi Arabia,SAR,true
+S271,Active Life,Riyadh,Saudi Arabia,SAR,true
+S272,Athlete's Corner,Riyadh,Saudi Arabia,SAR,true
+S273,Champion Gear,Riyadh,Saudi Arabia,SAR,true
+S274,Pro Fitness,Riyadh,Saudi Arabia,SAR,true
+S275,Sports Hub,Riyadh,Saudi Arabia,SAR,true
+S276,Active Life,Busan,South Korea,KRW,true
+S277,Athlete's Corner,Busan,South Korea,KRW,true
+S278,Champion Gear,Busan,South Korea,KRW,true
+S279,Pro Fitness,Busan,South Korea,KRW,true
+S280,Sports Hub,Busan,South Korea,KRW,true
+S281,Active Life,Daegu,South Korea,KRW,true
+S282,Athlete's Corner,Daegu,South Korea,KRW,true
+S283,Champion Gear,Daegu,South Korea,KRW,true
+S284,Pro Fitness,Daegu,South Korea,KRW,true
+S285,Sports Hub,Daegu,South Korea,KRW,true
+S286,Active Life,Daejeon,South Korea,KRW,true
+S287,Athlete's Corner,Daejeon,South Korea,KRW,true
+S288,Champion Gear,Daejeon,South Korea,KRW,true
+S289,Pro Fitness,Daejeon,South Korea,KRW,true
+S290,Sports Hub,Daejeon,South Korea,KRW,true
+S291,Active Life,Incheon,South Korea,KRW,true
+S292,Athlete's Corner,Incheon,South Korea,KRW,true
+S293,Champion Gear,Incheon,South Korea,KRW,true
+S294,Pro Fitness,Incheon,South Korea,KRW,true
+S295,Sports Hub,Incheon,South Korea,KRW,true
+S296,Active Life,Seoul,South Korea,KRW,true
+S297,Athlete's Corner,Seoul,South Korea,KRW,true
+S298,Champion Gear,Seoul,South Korea,KRW,true
+S299,Pro Fitness,Seoul,South Korea,KRW,true
+S300,Sports Hub,Seoul,South Korea,KRW,true
+S301,Active Life,Barcelona,Spain,EUR,true
+S302,Athlete's Corner,Barcelona,Spain,EUR,true
+S303,Champion Gear,Barcelona,Spain,EUR,true
+S304,Pro Fitness,Barcelona,Spain,EUR,true
+S305,Sports Hub,Barcelona,Spain,EUR,true
+S306,Active Life,Bilbao,Spain,EUR,true
+S307,Athlete's Corner,Bilbao,Spain,EUR,true
+S308,Champion Gear,Bilbao,Spain,EUR,true
+S309,Pro Fitness,Bilbao,Spain,EUR,true
+S310,Sports Hub,Bilbao,Spain,EUR,true
+S311,Active Life,Madrid,Spain,EUR,true
+S312,Athlete's Corner,Madrid,Spain,EUR,true
+S313,Champion Gear,Madrid,Spain,EUR,true
+S314,Pro Fitness,Madrid,Spain,EUR,true
+S315,Sports Hub,Madrid,Spain,EUR,true
+S316,Active Life,Seville,Spain,EUR,true
+S317,Athlete's Corner,Seville,Spain,EUR,true
+S318,Champion Gear,Seville,Spain,EUR,true
+S319,Pro Fitness,Seville,Spain,EUR,true
+S320,Sports Hub,Seville,Spain,EUR,true
+S321,Active Life,Valencia,Spain,EUR,true
+S322,Athlete's Corner,Valencia,Spain,EUR,true
+S323,Champion Gear,Valencia,Spain,EUR,true
+S324,Pro Fitness,Valencia,Spain,EUR,true
+S325,Sports Hub,Valencia,Spain,EUR,true
+S326,Active Life,Bangkok,Thailand,THB,true
+S327,Athlete's Corner,Bangkok,Thailand,THB,true
+S328,Champion Gear,Bangkok,Thailand,THB,true
+S329,Pro Fitness,Bangkok,Thailand,THB,true
+S330,Sports Hub,Bangkok,Thailand,THB,true
+S331,Active Life,Chiang Mai,Thailand,THB,true
+S332,Athlete's Corner,Chiang Mai,Thailand,THB,true
+S333,Champion Gear,Chiang Mai,Thailand,THB,true
+S334,Pro Fitness,Chiang Mai,Thailand,THB,true
+S335,Sports Hub,Chiang Mai,Thailand,THB,true
+S336,Active Life,Krabi,Thailand,THB,true
+S337,Athlete's Corner,Krabi,Thailand,THB,true
+S338,Champion Gear,Krabi,Thailand,THB,true
+S339,Pro Fitness,Krabi,Thailand,THB,true
+S340,Sports Hub,Krabi,Thailand,THB,true
+S341,Active Life,Pattaya,Thailand,THB,true
+S342,Athlete's Corner,Pattaya,Thailand,THB,true
+S343,Champion Gear,Pattaya,Thailand,THB,true
+S344,Pro Fitness,Pattaya,Thailand,THB,true
+S345,Sports Hub,Pattaya,Thailand,THB,true
+S346,Active Life,Phuket,Thailand,THB,true
+S347,Athlete's Corner,Phuket,Thailand,THB,true
+S348,Champion Gear,Phuket,Thailand,THB,true
+S349,Pro Fitness,Phuket,Thailand,THB,true
+S350,Sports Hub,Phuket,Thailand,THB,true
+S351,Active Life,Abu Dhabi,United Arab Emirates,AED,true
+S352,Athlete's Corner,Abu Dhabi,United Arab Emirates,AED,true
+S353,Champion Gear,Abu Dhabi,United Arab Emirates,AED,true
+S354,Pro Fitness,Abu Dhabi,United Arab Emirates,AED,true
+S355,Sports Hub,Abu Dhabi,United Arab Emirates,AED,true
+S356,Active Life,Ajman,United Arab Emirates,AED,true
+S357,Athlete's Corner,Ajman,United Arab Emirates,AED,true
+S358,Champion Gear,Ajman,United Arab Emirates,AED,true
+S359,Pro Fitness,Ajman,United Arab Emirates,AED,true
+S360,Sports Hub,Ajman,United Arab Emirates,AED,true
+S361,Active Life,Dubai,United Arab Emirates,AED,true
+S362,Athlete's Corner,Dubai,United Arab Emirates,AED,true
+S363,Champion Gear,Dubai,United Arab Emirates,AED,true
+S364,Pro Fitness,Dubai,United Arab Emirates,AED,true
+S365,Sports Hub,Dubai,United Arab Emirates,AED,true
+S366,Active Life,Ras Al Khaimah,United Arab Emirates,AED,true
+S367,Athlete's Corner,Ras Al Khaimah,United Arab Emirates,AED,true
+S368,Champion Gear,Ras Al Khaimah,United Arab Emirates,AED,true
+S369,Pro Fitness,Ras Al Khaimah,United Arab Emirates,AED,true
+S370,Sports Hub,Ras Al Khaimah,United Arab Emirates,AED,true
+S371,Active Life,Sharjah,United Arab Emirates,AED,true
+S372,Athlete's Corner,Sharjah,United Arab Emirates,AED,true
+S373,Champion Gear,Sharjah,United Arab Emirates,AED,true
+S374,Pro Fitness,Sharjah,United Arab Emirates,AED,true
+S375,Sports Hub,Sharjah,United Arab Emirates,AED,true
+S376,Active Life,Birmingham,United Kingdom,GBP,true
+S377,Athlete's Corner,Birmingham,United Kingdom,GBP,true
+S378,Champion Gear,Birmingham,United Kingdom,GBP,true
+S379,Pro Fitness,Birmingham,United Kingdom,GBP,true
+S380,Sports Hub,Birmingham,United Kingdom,GBP,true
+S381,Active Life,Edinburgh,United Kingdom,GBP,true
+S382,Athlete's Corner,Edinburgh,United Kingdom,GBP,true
+S383,Champion Gear,Edinburgh,United Kingdom,GBP,true
+S384,Pro Fitness,Edinburgh,United Kingdom,GBP,true
+S385,Sports Hub,Edinburgh,United Kingdom,GBP,true
+S386,Active Life,Liverpool,United Kingdom,GBP,true
+S387,Athlete's Corner,Liverpool,United Kingdom,GBP,true
+S388,Champion Gear,Liverpool,United Kingdom,GBP,true
+S389,Pro Fitness,Liverpool,United Kingdom,GBP,true
+S390,Sports Hub,Liverpool,United Kingdom,GBP,true
+S391,Active Life,London,United Kingdom,GBP,true
+S392,Athlete's Corner,London,United Kingdom,GBP,true
+S393,Champion Gear,London,United Kingdom,GBP,true
+S394,Pro Fitness,London,United Kingdom,GBP,true
+S395,Sports Hub,London,United Kingdom,GBP,true
+S396,Active Life,Manchester,United Kingdom,GBP,true
+S397,Athlete's Corner,Manchester,United Kingdom,GBP,true
+S398,Champion Gear,Manchester,United Kingdom,GBP,true
+S399,Pro Fitness,Manchester,United Kingdom,GBP,true
+S400,Sports Hub,Manchester,United Kingdom,GBP,true
+S401,Active Life,Chicago,United States,USD,true
+S402,Athlete's Corner,Chicago,United States,USD,true
+S403,Champion Gear,Chicago,United States,USD,true
+S404,Pro Fitness,Chicago,United States,USD,true
+S405,Sports Hub,Chicago,United States,USD,true
+S406,Active Life,Houston,United States,USD,true
+S407,Athlete's Corner,Houston,United States,USD,true
+S408,Champion Gear,Houston,United States,USD,true
+S409,Pro Fitness,Houston,United States,USD,true
+S410,Sports Hub,Houston,United States,USD,true
+S411,Active Life,Los Angeles,United States,USD,true
+S412,Athlete's Corner,Los Angeles,United States,USD,true
+S413,Champion Gear,Los Angeles,United States,USD,true
+S414,Pro Fitness,Los Angeles,United States,USD,true
+S415,Sports Hub,Los Angeles,United States,USD,true
+S416,Active Life,Miami,United States,USD,true
+S417,Athlete's Corner,Miami,United States,USD,true
+S418,Champion Gear,Miami,United States,USD,true
+S419,Pro Fitness,Miami,United States,USD,true
+S420,Sports Hub,Miami,United States,USD,true
+S421,Active Life,New York,United States,USD,true
+S422,Athlete's Corner,New York,United States,USD,true
+S423,Champion Gear,New York,United States,USD,true
+S424,Pro Fitness,New York,United States,USD,true
+S425,Sports Hub,New York,United States,USD,true
+S426,Active Life,Da Nang,Vietnam,VND,true
+S427,Athlete's Corner,Da Nang,Vietnam,VND,true
+S428,Champion Gear,Da Nang,Vietnam,VND,true
+S429,Pro Fitness,Da Nang,Vietnam,VND,true
+S430,Sports Hub,Da Nang,Vietnam,VND,true
+S431,Active Life,Hai Phong,Vietnam,VND,true
+S432,Athlete's Corner,Hai Phong,Vietnam,VND,true
+S433,Champion Gear,Hai Phong,Vietnam,VND,true
+S434,Pro Fitness,Hai Phong,Vietnam,VND,true
+S435,Sports Hub,Hai Phong,Vietnam,VND,true
+S436,Active Life,Hanoi,Vietnam,VND,true
+S437,Athlete's Corner,Hanoi,Vietnam,VND,true
+S438,Champion Gear,Hanoi,Vietnam,VND,true
+S439,Pro Fitness,Hanoi,Vietnam,VND,true
+S440,Sports Hub,Hanoi,Vietnam,VND,true
+S441,Active Life,Ho Chi Minh City,Vietnam,VND,true
+S442,Athlete's Corner,Ho Chi Minh City,Vietnam,VND,true
+S443,Champion Gear,Ho Chi Minh City,Vietnam,VND,true
+S444,Pro Fitness,Ho Chi Minh City,Vietnam,VND,true
+S445,Sports Hub,Ho Chi Minh City,Vietnam,VND,true
+S446,Active Life,Nha Trang,Vietnam,VND,true
+S447,Athlete's Corner,Nha Trang,Vietnam,VND,true
+S448,Champion Gear,Nha Trang,Vietnam,VND,true
+S449,Pro Fitness,Nha Trang,Vietnam,VND,true
+S450,Sports Hub,Nha Trang,Vietnam,VND,true

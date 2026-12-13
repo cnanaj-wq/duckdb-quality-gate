@@ -1,0 +1,42 @@
+# DuckDB Quality Gate lab: PostgreSQL (gold layer + journal) and Airflow (orchestration)
+name: duckdb-quality-gate
+
+services:
+  postgres:
+    image: postgres:17
+    env_file: .env
+    ports:
+      - "127.0.0.1:5455:5432"
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+      - ./docker/init-airflow-db.sql:/docker-entrypoint-initdb.d/01-airflow.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      retries: 10
+
+  airflow:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.airflow
+    command: standalone
+    env_file: .env
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_ALL_ADMINS: "true"
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/airflow
+      PG_HOST: postgres
+      PG_PORT: "5432"
+      PYTHONPATH: /opt/project
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - .:/opt/project
+    ports:
+      - "127.0.0.1:8095:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  pg-data:

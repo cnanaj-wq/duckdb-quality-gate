@@ -1,0 +1,10 @@
+{
+  "folders": [{ "path": "." }],
+  "settings": {
+    "files.exclude": { "**/__pycache__": true },
+    "search.exclude": { "data/landing": true, "data/bench": true, "data/truth": true, "warehouse": true }
+  },
+  "extensions": {
+    "recommendations": ["ms-python.python", "hediet.vscode-drawio"]
+  }
+}

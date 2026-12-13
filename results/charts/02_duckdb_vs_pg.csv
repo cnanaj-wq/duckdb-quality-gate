@@ -1,0 +1,4 @@
+scale,rows,duckdb_s,postgres_default_s,postgres_indexed_s,postgres_load_s,postgres_index_build_s
+1,381791,0.061,0.717,0.254,1.873,1.486
+10,3821891,0.487,6.964,2.344,13.75,12.234
+25,9560242,1.568,17.134,6.521,28.34,23.334

@@ -1,0 +1,7 @@
+duckdb==2.0.1
+numpy>=2.0
+pyarrow>=20.0
+psutil>=7.0
+matplotlib>=3.9
+psycopg[binary]>=3.2
+pytest

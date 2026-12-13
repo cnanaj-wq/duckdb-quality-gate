@@ -1,0 +1,140 @@
+{
+  "machine": {
+    "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "logical_cores": 20,
+    "ram_gb": 63.8,
+    "os": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.10",
+    "duckdb": "2.0.1",
+    "postgresql": "postgres (PostgreSQL) 17.11 (Debian 17.11-1.pgdg13+2)",
+    "docker": "29.8.0"
+  },
+  "conditions": {
+    "repetitions": 3,
+    "statistic": "median",
+    "order": "without gate and with gate alternate inside each repetition",
+    "process": "each run is a new Python process (cold DuckDB, warm OS file cache)",
+    "duckdb_settings": "defaults (threads = logical cores, memory_limit = 80 % of RAM)",
+    "postgresql_settings": "postgres:17 image defaults, Docker Desktop (WSL 2), port bound to 127.0.0.1",
+    "gate_scope": "4 checks: 3 blocking on DuckDB tables + sales trend reading gold history from PostgreSQL through the postgres extension"
+  },
+  "day": "2026-11-30",
+  "scales": [
+    {
+      "scale": 1,
+      "files_mb": 22.9,
+      "rows": 381791,
+      "with_gate": {
+        "decision": "GO",
+        "bronze_s": 1.832,
+        "silver_s": 0.417,
+        "gate_s": 0.285,
+        "gold_s": 0.244,
+        "total_s": 3.073,
+        "peak_memory_mb": 273.2,
+        "checks_s": {
+          "missing_files": 0.014,
+          "duplicates": 0.114,
+          "revenue_reconciliation": 0.042,
+          "sales_trend": 0.079
+        }
+      },
+      "without_gate": {
+        "decision": "PUBLISHED_UNCHECKED",
+        "bronze_s": 1.775,
+        "silver_s": 0.464,
+        "gate_s": 0,
+        "gold_s": 0.189,
+        "total_s": 2.76,
+        "peak_memory_mb": 266.7
+      }
+    },
+    {
+      "scale": 5,
+      "files_mb": 112.3,
+      "rows": 1911293,
+      "with_gate": {
+        "decision": "GO",
+        "bronze_s": 4.699,
+        "silver_s": 2.367,
+        "gate_s": 0.584,
+        "gold_s": 0.305,
+        "total_s": 8.03,
+        "peak_memory_mb": 984.4,
+        "checks_s": {
+          "missing_files": 0.018,
+          "duplicates": 0.402,
+          "revenue_reconciliation": 0.045,
+          "sales_trend": 0.101
+        }
+      },
+      "without_gate": {
+        "decision": "PUBLISHED_UNCHECKED",
+        "bronze_s": 3.581,
+        "silver_s": 1.763,
+        "gate_s": 0,
+        "gold_s": 0.376,
+        "total_s": 6.08,
+        "peak_memory_mb": 954.5
+      }
+    },
+    {
+      "scale": 10,
+      "files_mb": 223.9,
+      "rows": 3821891,
+      "with_gate": {
+        "decision": "GO",
+        "bronze_s": 6.274,
+        "silver_s": 4.848,
+        "gate_s": 1.37,
+        "gold_s": 0.485,
+        "total_s": 12.685,
+        "peak_memory_mb": 1661.2,
+        "checks_s": {
+          "missing_files": 0.043,
+          "duplicates": 0.984,
+          "revenue_reconciliation": 0.082,
+          "sales_trend": 0.116
+        }
+      },
+      "without_gate": {
+        "decision": "PUBLISHED_UNCHECKED",
+        "bronze_s": 6.705,
+        "silver_s": 3.869,
+        "gate_s": 0,
+        "gold_s": 0.796,
+        "total_s": 11.509,
+        "peak_memory_mb": 1647.4
+      }
+    },
+    {
+      "scale": 25,
+      "files_mb": 560.0,
+      "rows": 9560242,
+      "with_gate": {
+        "decision": "GO",
+        "bronze_s": 16.74,
+        "silver_s": 6.775,
+        "gate_s": 3.279,
+        "gold_s": 1.788,
+        "total_s": 30.374,
+        "peak_memory_mb": 3222.1,
+        "checks_s": {
+          "missing_files": 0.025,
+          "duplicates": 2.968,
+          "revenue_reconciliation": 0.123,
+          "sales_trend": 0.167
+        }
+      },
+      "without_gate": {
+        "decision": "PUBLISHED_UNCHECKED",
+        "bronze_s": 15.564,
+        "silver_s": 10.023,
+        "gate_s": 0,
+        "gold_s": 1.753,
+        "total_s": 27.57,
+        "peak_memory_mb": 2981.2
+      }
+    }
+  ]
+}

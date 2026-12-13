@@ -1,0 +1,3 @@
+FROM apache/airflow:3.4.0
+# DuckDB is the only extra dependency of the quality gate
+RUN pip install --no-cache-dir duckdb==2.0.1

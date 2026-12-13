@@ -1,0 +1,4 @@
+run_id,business_date,decision,silver_rows,gold_rows,seconds
+20261204-af-7e94aade,2026-12-04,NO_GO,493216,0,1.8
+20261204-af-82976631,2026-12-04,GO,494112,450,0.8
+(2 rows)
